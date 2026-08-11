@@ -40,6 +40,15 @@ Recall is not negotiable.
 | 9 | ONNX, TensorRT, quantization, edge deployment · C++ block 3 |
 | 10 | End-to-end capstone and benchmark |
 
+## C++ track
+
+45 min × 3 days/week from week 1 — mechanics only, so that the main C++
+blocks in weeks 4-5-9 land on a working toolchain instead of a cold start.
+
+Taken from the code block. Never from paper or recall.
+
+See [`cpp-track/`](cpp-track/).
+
 ## Context track
 
 Running in parallel from week 1: the classical pipeline as a black box.
