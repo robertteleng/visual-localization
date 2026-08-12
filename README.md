@@ -18,16 +18,21 @@ solving a DLT by hand via SVD, the week doesn't count.
 
 Each day's code is **verification**, not discovery.
 
-## Daily structure (6 h)
+## Daily structure (4 h)
 
-| Block | Derivation weeks (1-3, 6-7) | Applied weeks (4-5, 8-10) |
+Alongside contract work, so 4 h/day rather than 6. The syllabus stretches
+to roughly 15 weeks instead of 10 — that's what actually fits.
+
+| Block | Time | Notes |
 |---|---|---|
-| Input | 1.5 h | 2 h |
-| **Paper** | **2 h** | 1 h |
-| Code | 1.5 h | 2 h |
-| Recall (out loud, no notes) | 1 h | 1 h |
+| C++ | 45 min | First thing, before contract work |
+| **Paper** | **1.5 h** | The core. Not negotiable |
+| Code | 1 h | Verification in Python |
+| Recall | 45 min | Out loud, in English, no notes |
 
-Recall is not negotiable.
+Paper and recall absorb no cuts. The Python code block does — in
+derivation weeks it's twenty lines confirming what was just derived by
+hand.
 
 ## Roadmap
 
