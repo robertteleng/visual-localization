@@ -5,6 +5,12 @@ __pycache__/
 *.png
 *.gif
 
+# --- C++ build artifacts ---
+build/
+*.o
+*.out
+cpp-track/*/main
+
 # --- PRIVATE: do not publish ---
 # Application strategy, company name, personal notes and solutions.
 syllabus.md

@@ -1,82 +1,71 @@
 # visual-localization
 
-Terrain matching and visual localization for UAVs in GNSS-denied
-environments, built from first principles.
+Perception, estimation and visual localization for UAVs, built from first
+principles.
 
-300 hours · 10 weeks.
+**[`PLAN.md`](PLAN.md) is the schedule.** Read it every morning. This file
+is only the index.
 
-The goal is to understand the full pipeline — `camera → features →
-cross-domain matching → RANSAC → homography/PnP → pose` and
-`PyTorch → ONNX → TensorRT → INT8 → edge` — well enough to draw it on a
-whiteboard and defend every box: what problem it solves, why it exists,
-how it fails, and what it trades off.
+## The two rules
 
-## The golden rule
+**Paper before code.** If I write `cv2.findHomography` before solving a
+DLT by hand via SVD, the day doesn't count. Code verifies; it does not
+discover.
 
-**Paper first, code second.** If I write `cv2.findHomography` before
-solving a DLT by hand via SVD, the week doesn't count.
+**The AI does not write the C++.** Try it, watch it compile or fail,
+*then* ask why. This is what keeps `aria-core` from happening twice.
 
-Each day's code is **verification**, not discovery.
+## Three levels
 
-## Daily structure (4 h)
+Each level is a **complete, defensible state** — not a fraction of the
+next. The last day of each level is a decision: continue, or stop and put
+everything into applications.
 
-Alongside contract work, so 4 h/day rather than 6. The syllabus stretches
-to roughly 15 weeks instead of 10 — that's what actually fits.
+| | Days | Hours | What I can claim at the end |
+|---|---|---|---|
+| **L1** | D01–D24 | ~180 | Estimation fundamentals defensible under questioning, and C++ that is mine |
+| **L2** | D25–D48 | ~350 | Full pipeline including VIO, and `aria-core` reclaimed |
+| **L3** | D49–D72 | ~500 | Edge differentiator closed, capstone on Jetson with measured numbers |
 
-| Block | Time | Notes |
+## Naming
+
+One scale for time, three labels for content.
+
+| | Range | Meaning |
 |---|---|---|
-| C++ | 45 min | First thing, before contract work |
-| **Paper** | **1.5 h** | The core. Not negotiable |
-| Code | 1 h | Verification in Python |
-| Recall | 45 min | Out loud, in English, no notes |
+| `D` | D01–D72 | A day |
+| `W` | W01–W12 | A week — 6 days, Sunday off |
+| `L` | L1–L3 | A level — 4 weeks |
+| `C` | C01–C15 | A C++ topic → [`cpp-track/`](cpp-track/) |
+| `M` | M1–M12 | A perception module → [`perception-track/`](perception-track/) |
+| `S` | S1–S10 | A syllabus block → `syllabus.md` |
 
-Paper and recall absorb no cuts. The Python code block does — in
-derivation weeks it's twenty lines confirming what was just derived by
-hand.
+Only `D`, `W` and `L` carry a calendar. Content labels never do.
 
-## Roadmap
+**S is a block, not a week.** Older notes say "semana 7" — that means S7,
+a content block, which happens to run during W07. S1 spans W01–W02, and
+S6 and S7 share W07. When in doubt, `PLAN.md` wins.
 
-| Weeks | Block |
+## Tracks
+
+| Track | What it is |
 |---|---|
-| 1-3 | Linear algebra: transformations, SVD, least squares |
-| 4-5 | Deep learning fundamentals and CNNs · C++ blocks 1-2 |
-| 6-7 | Projective geometry: homographies, DLT, RANSAC, PnP |
-| 8 | Learned features and cross-domain matching |
-| 9 | ONNX, TensorRT, quantization, edge deployment · C++ block 3 |
-| 10 | End-to-end capstone and benchmark |
+| [`cpp-track/`](cpp-track/) | The structural blocker. C01–C15 foundations, then reclaiming `aria-core` |
+| [`perception-track/`](perception-track/) | M1–M12. Estimation, fusion and tracking |
+| [`context-track/`](context-track/) | The classical pipeline as a black box, and how it fails |
 
-## C++ track
-
-45 min × 3 days/week from week 1 — mechanics only, so that the main C++
-blocks in weeks 4-5-9 land on a working toolchain instead of a cold start.
-
-Taken from the code block. Never from paper or recall.
-
-See [`cpp-track/`](cpp-track/).
-
-## Context track
-
-Running in parallel from week 1: the classical pipeline as a black box.
-It works on ordinary photo pairs and **fails** on aerial ones.
-Documenting *how* it fails is the point — it's the question the rest of
-the course answers.
-
-See [`context-track/`](context-track/).
-
-Rule: **I may use the black box, I may not claim to understand it.**
-
-## Progress
-
-| Day | Topic | Status |
-|---|---|---|
-| 01 | Vectors, span, basis, the matrix as a transformation | In progress |
+Rule for the context track: **I may use the black box, I may not claim to
+understand it.**
 
 ## Layout
 
 ```
-dayNN/
-├── day-NN-*.md      notes for the day
-└── dayNN_*.py       numerical verification
+PLAN.md           when   the calendar, D01–D72
+syllabus.md       what   maths
+cpp-track/        what   C01–C15
+perception-track/ what   M1–M12
+context-track/    what   exposure to the black box
+DNN/              my work: paper photos, notes, code
 ```
 
 ## Setup
