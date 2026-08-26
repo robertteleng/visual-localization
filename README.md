@@ -1,83 +1,48 @@
 # visual-localization
 
-Perception, estimation and visual localization for UAVs, built from first
-principles.
+Percepción y visión por computador, desde los fundamentos.
 
-**[`PLAN.md`](PLAN.md) is the schedule.** Read it every morning. This file
-is only the index.
+**[`BIBLIOTECA.md`](BIBLIOTECA.md) es el índice de todo.** Ábrelo si no
+sabes qué toca.
 
-## The two rules
+## Qué hay aquí
 
-**Paper before code.** If I write `cv2.findHomography` before solving a
-DLT by hand via SVD, the day doesn't count. Code verifies; it does not
-discover.
-
-**The AI does not write the C++.** Try it, watch it compile or fail,
-*then* ask why. This is what keeps `aria-core` from happening twice.
-
-## Three levels
-
-Each level is a **complete, defensible state** — not a fraction of the
-next. The last day of each level is a decision: continue, or stop and put
-everything into applications.
-
-| | Days | Hours | What I can claim at the end |
-|---|---|---|---|
-| **L1** | D01–D24 | ~180 | Estimation fundamentals defensible under questioning, and C++ that is mine |
-| **L2** | D25–D48 | ~350 | Full pipeline including VIO, and `aria-core` reclaimed |
-| **L3** | D49–D72 | ~500 | Edge differentiator closed, capstone on Jetson with measured numbers |
-
-## Naming
-
-One scale for time, three labels for content.
-
-| | Range | Meaning |
-|---|---|---|
-| `D` | D01–D72 | A day |
-| `W` | W01–W12 | A week — 6 days, Sunday off |
-| `L` | L1–L3 | A level — 4 weeks |
-|  `Cap` |  learncpp | A C++ topic → [`cpp-track/`](cpp-track/) |
-| `M` | M1–M12 | A perception module → [`perception-track/`](perception-track/) |
-| `S` | S1–S10 | A syllabus block → `syllabus.md` |
-
-Only `D`, `W` and `L` carry a calendar. Content labels never do.
-
-**S is a block, not a week.** Older notes say "semana 7" — that means S7,
-a content block, which happens to run during W07. S1 spans W01–W02, and
-S6 and S7 share W07. When in doubt, `PLAN.md` wins.
-
-## Tracks
-
-| Track | What it is |
+| | |
 |---|---|
-| [`cpp-track/`](cpp-track/) | The structural blocker. The learncpp path, plus the sanitizer method on top |
-| [`perception-track/`](perception-track/) | M1–M12. Estimation, fusion and tracking |
-| [`context-track/`](context-track/) | The classical pipeline as a black box, and how it fails |
+| `cpp-bonn/` | **El curso de C++.** Es lo que estoy haciendo ahora |
+| `basics-block/` | Fundamentos de percepción: probabilidad, rotaciones, mínimos cuadrados |
+| `photogrammetry/` | Geometría: cámara, DLT, epipolar, triangulación, bundle adjustment |
+| `slam/` | Kalman, EKF, ICP, RANSAC, graph SLAM |
+| `DNN/` | Mi trabajo del día: código, apuntes, fotos del papel |
+| `archive/` | Lo que ya no vale. No se abre |
 
-Rule for the context track: **I may use the black box, I may not claim to
-understand it.**
+Los cuatro primeros traen `ENLACES.md` con vídeos y PDFs, y un
+`descargar.sh` que baja el material.
 
-## Layout
+## Las dos reglas
 
-Four files get opened. Everything else is background.
+**El papel va antes que el código.** Derivo a mano, y el código verifica.
+No al revés.
 
-| Open | When |
-|---|---|
-| `PLAN.md` | Every morning. What today is |
-| `cpp-track/APRENDER.md` | Block 1. The C++ topic for today |
-| `cpp-track/CONSULTAR.md` | While coding. Syntax and flags, 10 seconds |
-| `syllabus.md` | Block 3. The maths for today |
+**La IA no escribe mi C++.** Lo intento, compila o revienta, y *después*
+pregunto por qué. Esta es la regla que impide que `aria-core` vuelva a
+pasar.
 
-Work goes in `DNN/` — `cpp/` and `maths/`, paper photos, notes, code.
+Siempre: `-Wall -Wextra -fsanitize=address,undefined`
 
-Background, not opened day to day: `perception-track/` and
-`context-track/` hold content for later weeks; `archive/` is pre-restart
-history.
+## El método
 
-## Setup
+**Veo. Cierro el vídeo. Escribo de memoria. Compruebo.**
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install numpy matplotlib
-python day01/day01_transformations.py
+En C++ predigo qué va a pasar y el sanitizer me refuta. En matemáticas
+derivo en papel y numpy me refuta. Lo que no me sale al escribirlo de
+memoria es lo que no había entendido.
+
+Apuntes propios, una página por clase: definición con mis palabras, un
+ejemplo que me invento yo, el dibujo, y dónde falla.
+
+## Empezar el día
+
+```
+cd cpp-bonn && cat ENLACES.md
 ```
