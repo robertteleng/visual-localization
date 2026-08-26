@@ -4,6 +4,54 @@ Referencia de los días 1-2. Lo que Python te escondía.
 
 ---
 
+## 0 · Lo mínimo, para arrancar sin pensar
+
+Los dos comandos:
+
+```bash
+g++ -Wall -Wextra -fsanitize=address,undefined -g main.cpp -o main && ./main
+```
+
+El esqueleto y todo lo que se escribe distinto que en Python:
+
+```cpp
+#include <iostream>              // el "import" para poder imprimir
+
+int doble(int x) {               // tipo de retorno delante, tipo de cada parámetro
+    return x * 2;
+}
+
+int main() {                     // punto de entrada. Uno por programa
+    int n = 3;                   // el tipo va SIEMPRE delante del nombre
+    double x = 2.5;
+    bool ok = true;
+    int v[3];                    // array de 3. No sabe su tamaño. Sin inicializar
+
+    if (n > 2) {                 // paréntesis obligatorios
+        std::cout << "mayor\n";  // el "print". << encadena
+    } else {
+        std::cout << "no\n";
+    }
+
+    for (int i = 0; i < n; ++i) {    // inicio ; condición ; paso
+        std::cout << v[i] << "\n";
+    }
+
+    while (n > 0) { --n; }
+
+    return 0;                    // 0 = terminó bien. Al revés de lo que parece
+}
+```
+
+Las cuatro que se olvidan:
+
+- **Cada sentencia acaba en `;`.** El salto de línea no significa nada
+- **El tipo va delante:** `int n = 3`, no `n = 3`
+- **`std::` delante de `cout`.** Viene de la biblioteca estándar
+- **Un array no conoce su tamaño** y nadie comprueba los límites por ti
+
+---
+
 ## 1 · Los dos pasos
 
 ```bash
