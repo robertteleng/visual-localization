@@ -36,7 +36,7 @@ One scale for time, three labels for content.
 | `D` | D01–D72 | A day |
 | `W` | W01–W12 | A week — 6 days, Sunday off |
 | `L` | L1–L3 | A level — 4 weeks |
-| `C` | C01–C15 | A C++ topic → [`cpp-track/`](cpp-track/) |
+|  `Cap` |  learncpp | A C++ topic → [`cpp-track/`](cpp-track/) |
 | `M` | M1–M12 | A perception module → [`perception-track/`](perception-track/) |
 | `S` | S1–S10 | A syllabus block → `syllabus.md` |
 
@@ -50,7 +50,7 @@ S6 and S7 share W07. When in doubt, `PLAN.md` wins.
 
 | Track | What it is |
 |---|---|
-| [`cpp-track/`](cpp-track/) | The structural blocker. C01–C15 foundations, then reclaiming `aria-core` |
+| [`cpp-track/`](cpp-track/) | The structural blocker. the learncpp path |
 | [`perception-track/`](perception-track/) | M1–M12. Estimation, fusion and tracking |
 | [`context-track/`](context-track/) | The classical pipeline as a black box, and how it fails |
 
