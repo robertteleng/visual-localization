@@ -19,3 +19,6 @@ dia*/SOLUCION_no_mirar.py
 day*/notes.md
 day*/solution_do_not_look.py
 PRIVATE/
+
+# macOS debug symbols
+*.dSYM/
