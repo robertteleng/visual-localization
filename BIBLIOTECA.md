@@ -14,8 +14,38 @@ de `aria-core` (~60 h) · recall, apuntes y candidaturas (~30 h).
 |---|---|
 | **1** | **Diez sesiones de C++, solo eso.** Lecciones 0-3. La puerta cae el día 6 |
 | 2-3 | Lecciones 4-8 hasta **gestión de memoria**. Prácticas 2, 3, 6 y 8. Matemáticas en paralelo, 2 h/día |
-| 4 | `aria-core`: **mapa de arquitectura** y **mapa de propiedad y vidas útiles** |
-| 5-6 | `aria-core`: **veinte funciones de la ruta crítica**. Consolidación y recall |
+| 4 | Portar de `aria-guard`: **el estimador de riesgo**. Lógica pura, sin `cv::Mat` ni CUDA |
+| 5-6 | Siguientes piezas: bearing y aproximación. Consolidación y recall |
+
+### La puerta para empezar a portar
+
+**No es una fecha, es una lista.** Desde una hoja en blanco, sin mirar
+nada, tengo que poder escribir y explicar:
+
+- [ ] `struct` y `enum class`
+- [ ] Una función y su declaración por separado
+- [ ] Paso por valor frente a `const&` — y demostrar cuál copió
+- [ ] `std::vector` y recorrerlo
+- [ ] Pila, montículo, vida útil y propiedad
+- [ ] Una clase pequeña con estado privado
+- [ ] Un ejecutable y un test con CMake
+- [ ] Usar el debugger
+
+Si falta algo de esa lista, no se porta todavía. Da igual la semana.
+
+### Cómo se porta
+
+**`aria-guard` es el oráculo, no la muleta.**
+
+Primero escribo los **casos de comportamiento** — coche acercándose,
+persona lejana, silla próxima. Luego implemento en C++ **desde mi
+comprensión**, sin el Python delante. Y solo al final comparo.
+
+Traducir línea por línea mirando el original es copiar con pasos extra, y
+es lo que produjo `aria-core`.
+
+**`aria-core` se queda como material de lectura y auditoría.** No es algo
+que haya que "terminar".
 
 > **Puerta · día 6.** ¿Ocho de diez sesiones terminadas sin rediseñar el
 > sistema? Una sola pregunta, y no es si aprendí mucho: es si el día
