@@ -13,7 +13,7 @@ cpp-track/*/main
 
 # --- PRIVATE: do not publish ---
 # Application strategy, company name, personal notes and solutions.
-syllabus.md
+/syllabus.md
 dia*/notes.md
 dia*/SOLUCION_no_mirar.py
 day*/notes.md
