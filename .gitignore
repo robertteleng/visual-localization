@@ -22,3 +22,5 @@ PRIVATE/
 
 # macOS debug symbols
 *.dSYM/
+main
+main_sin
