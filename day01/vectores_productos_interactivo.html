@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagrama Dinámico: Producto Escalar y Vectorial</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-u: #38bdf8;
+      --accent-v: #f43f5e;
+      --accent-res: #10b981;
+      --accent-proj: #fbbf24;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .badge-scalar {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fbbf24;
+      border: 1px solid #fbbf24;
+    }
+
+    .badge-vector {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      border: 1px solid #10b981;
+    }
+
+    canvas {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      height: 340px;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .control-group label {
+      min-width: 90px;
+      color: var(--text-muted);
+    }
+
+    .slider {
+      flex-grow: 1;
+      accent-color: #38bdf8;
+    }
+
+    .stats-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 14px;
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-val {
+      font-weight: 700;
+    }
+
+    .color-u { color: var(--accent-u); }
+    .color-v { color: var(--accent-v); }
+    .color-res { color: var(--accent-res); }
+    .color-proj { color: var(--accent-proj); }
+
+    .insights {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid #38bdf8;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #334155;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #475569;
+    }
+
+    .active-btn {
+      background: #0284c7;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Geometría Dinámica: Producto Escalar vs. Producto Vectorial</h1>
+    <p class="subtitle">Mueve los controles o activa las animaciones para observar el comportamiento algebraico y geométrico en tiempo real.</p>
+  </header>
+
+  <div class="container">
+
+    <!-- CARD 1: PRODUCTO ESCALAR -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>Producto Escalar (Dot Product)</span>
+          <span class="badge badge-scalar">Resultado: ESCALAR (Número)</span>
+        </div>
+      </div>
+
+      <canvas id="canvasDot"></canvas>
+
+      <div class="controls">
+        <div class="control-group">
+          <label><span class="color-u">● Vector u</span> (Longitud):</label>
+          <input type="range" id="dot-mag-u" class="slider" min="0.5" max="3.5" step="0.1" value="2.5">
+          <span id="dot-mag-u-val">2.5</span>
+        </div>
+        <div class="control-group">
+          <label><span class="color-v">● Vector v</span> (Longitud):</label>
+          <input type="range" id="dot-mag-v" class="slider" min="0.5" max="3.5" step="0.1" value="2.0">
+          <span id="dot-mag-v-val">2.0</span>
+        </div>
+        <div class="control-group">
+          <label>Ángulo θ (grados):</label>
+          <input type="range" id="dot-angle" class="slider" min="0" max="360" step="1" value="45">
+          <span id="dot-angle-val">45°</span>
+        </div>
+        <div class="btn-row">
+          <button onclick="setDotPreset(0)">θ = 0° (Paralelos / Máx)</button>
+          <button onclick="setDotPreset(90)">θ = 90° (Ortogonales / 0)</button>
+          <button onclick="setDotPreset(180)">θ = 180° (Opuestos / Mín)</button>
+          <button onclick="toggleDotAnim()" id="dotAnimBtn">▶ Animar Giro</button>
+        </div>
+      </div>
+
+      <div class="stats-box">
+        <div class="stat-row">
+          <span>Fórmula:</span>
+          <span><b>u · v = ‖u‖ ‖v‖ cos(θ) = u_x·v_x + u_y·v_y</b></span>
+        </div>
+        <div class="stat-row">
+          <span>Ángulo θ:</span>
+          <span id="stat-dot-theta" class="stat-val">45.0°</span>
+        </div>
+        <div class="stat-row">
+          <span>cos(θ):</span>
+          <span id="stat-dot-cos" class="stat-val">0.707</span>
+        </div>
+        <div class="stat-row">
+          <span class="color-proj">Longitud Proyección (sombra de v sobre u):</span>
+          <span id="stat-dot-proj" class="stat-val color-proj">1.41</span>
+        </div>
+        <div class="stat-row" style="border-top: 1px solid var(--border); padding-top: 4px; margin-top: 2px;">
+          <span class="color-res">Resultado u · v:</span>
+          <span id="stat-dot-res" class="stat-val color-res" style="font-size: 1.1rem;">+3.54</span>
+        </div>
+      </div>
+
+      <div class="insights" id="dot-insight">
+        <b>Interpretación:</b> Como θ &lt; 90°, cos(θ) &gt; 0. Los vectores apuntan en la misma dirección general. La proyección amarilla es positiva.
+      </div>
+    </div>
+
+    <!-- CARD 2: PRODUCTO VECTORIAL -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>Producto Vectorial (Cross Product)</span>
+          <span class="badge badge-vector">Resultado: VECTOR (3D / Perpendicular)</span>
+        </div>
+      </div>
+
+      <canvas id="canvasCross"></canvas>
+
+      <div class="controls">
+        <div class="control-group">
+          <label><span class="color-u">● Vector u</span> (Longitud):</label>
+          <input type="range" id="cross-mag-u" class="slider" min="0.5" max="3.5" step="0.1" value="2.5">
+          <span id="cross-mag-u-val">2.5</span>
+        </div>
+        <div class="control-group">
+          <label><span class="color-v">● Vector v</span> (Longitud):</label>
+          <input type="range" id="cross-mag-v" class="slider" min="0.5" max="3.5" step="0.1" value="2.0">
+          <span id="cross-mag-v-val">2.0</span>
+        </div>
+        <div class="control-group">
+          <label>Ángulo θ (grados):</label>
+          <input type="range" id="cross-angle" class="slider" min="0" max="360" step="1" value="45">
+          <span id="cross-angle-val">45°</span>
+        </div>
+        <div class="btn-row">
+          <button onclick="setCrossPreset(90)">θ = 90° (Área Máxima)</button>
+          <button onclick="setCrossPreset(0)">θ = 0° (Colineal / Área 0)</button>
+          <button onclick="swapCrossOrder()" id="swapBtn">Invertir: v × u</button>
+          <button onclick="toggleCrossAnim()" id="crossAnimBtn">▶ Animar Giro</button>
+        </div>
+      </div>
+
+      <div class="stats-box">
+        <div class="stat-row">
+          <span>Fórmula:</span>
+          <span><b>‖u × v‖ = ‖u‖ ‖v‖ |sin(θ)|  (Área del Paralelogramo)</b></span>
+        </div>
+        <div class="stat-row">
+          <span>Dirección 3D (Regla mano derecha):</span>
+          <span id="stat-cross-dir" class="stat-val color-res">Sale hacia ti (+Z) ⊙</span>
+        </div>
+        <div class="stat-row">
+          <span>sin(θ):</span>
+          <span id="stat-cross-sin" class="stat-val">0.707</span>
+        </div>
+        <div class="stat-row" style="border-top: 1px solid var(--border); padding-top: 4px; margin-top: 2px;">
+          <span class="color-res">Magnitud ‖u × v‖ (Área):</span>
+          <span id="stat-cross-area" class="stat-val color-res" style="font-size: 1.1rem;">3.54 u²</span>
+        </div>
+      </div>
+
+      <div class="insights" id="cross-insight">
+        <b>Interpretación:</b> El producto vectorial genera un vector ortogonal al plano u-v con longitud igual al área del paralelogramo verde.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    Visual Localization Curriculum · Día 1 & Día 4 · Fundamentos de Álgebra Geométrica
+  </div>
+
+  <script>
+    const scale = 50;
+
+    const cDot = document.getElementById('canvasDot');
+    const ctxDot = cDot.getContext('2d');
+
+    const cCross = document.getElementById('canvasCross');
+    const ctxCross = cCross.getContext('2d');
+
+    function resizeCanvases() {
+      cDot.width = cDot.parentElement.clientWidth - 42;
+      cDot.height = 340;
+      cCross.width = cCross.parentElement.clientWidth - 42;
+      cCross.height = 340;
+    }
+    window.addEventListener('resize', () => { resizeCanvases(); drawAll(); });
+
+    let dotState = {
+      magU: 2.5,
+      angleU: 0,
+      magV: 2.0,
+      thetaDeg: 45,
+      animating: false
+    };
+
+    let crossState = {
+      magU: 2.5,
+      angleU: 0,
+      magV: 2.0,
+      thetaDeg: 45,
+      inverted: false,
+      animating: false
+    };
+
+    function drawArrow(ctx, ox, oy, x, y, color, label, width = 3) {
+      const headlen = 10;
+      const dx = x - ox;
+      const dy = y - oy;
+      const angle = Math.atan2(dy, dx);
+      
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - headlen * Math.cos(angle - Math.PI / 6), y - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x - headlen * Math.cos(angle + Math.PI / 6), y - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(label, x + 8 * Math.cos(angle), y + 8 * Math.sin(angle));
+      }
+      ctx.restore();
+    }
+
+    function drawGrid(ctx, w, h, ox, oy) {
+      ctx.save();
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = ox % scale; x < w; x += scale) {
+        ctx.moveTo(x, 0); ctx.lineTo(x, h);
+      }
+      for (let y = oy % scale; y < h; y += scale) {
+        ctx.moveTo(0, y); ctx.lineTo(w, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, oy); ctx.lineTo(w, oy);
+      ctx.moveTo(ox, 0); ctx.lineTo(ox, h);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderDot() {
+      const w = cDot.width, h = cDot.height;
+      const ox = w * 0.35, oy = h * 0.65;
+      ctxDot.clearRect(0, 0, w, h);
+      drawGrid(ctxDot, w, h, ox, oy);
+
+      const radU = dotState.angleU;
+      const radV = dotState.angleU - (dotState.thetaDeg * Math.PI / 180);
+
+      const ux = ox + dotState.magU * scale * Math.cos(radU);
+      const uy = oy - dotState.magU * scale * Math.sin(radU);
+
+      const vx = ox + dotState.magV * scale * Math.cos(radV);
+      const vy = oy - dotState.magV * scale * Math.sin(radV);
+
+      const thetaRad = dotState.thetaDeg * Math.PI / 180;
+      const cosTheta = Math.cos(thetaRad);
+      const dotProd = dotState.magU * dotState.magV * cosTheta;
+      const projLen = dotState.magV * cosTheta;
+
+      const px = ox + projLen * scale * Math.cos(radU);
+      const py = oy - projLen * scale * Math.sin(radU);
+
+      // Dotted projection line
+      ctxDot.save();
+      ctxDot.setLineDash([4, 4]);
+      ctxDot.strokeStyle = '#fbbf24';
+      ctxDot.lineWidth = 1.5;
+      ctxDot.beginPath();
+      ctxDot.moveTo(vx, vy);
+      ctxDot.lineTo(px, py);
+      ctxDot.stroke();
+      ctxDot.restore();
+
+      // Projection vector on u
+      ctxDot.save();
+      ctxDot.strokeStyle = '#fbbf24';
+      ctxDot.fillStyle = '#fbbf24';
+      ctxDot.lineWidth = 4;
+      ctxDot.beginPath();
+      ctxDot.moveTo(ox, oy);
+      ctxDot.lineTo(px, py);
+      ctxDot.stroke();
+      ctxDot.beginPath();
+      ctxDot.arc(px, py, 4, 0, 2*Math.PI);
+      ctxDot.fill();
+      ctxDot.restore();
+
+      // Arc
+      ctxDot.save();
+      ctxDot.strokeStyle = '#e2e8f0';
+      ctxDot.lineWidth = 1.5;
+      ctxDot.beginPath();
+      ctxDot.arc(ox, oy, 28, -radU, -radV, dotState.thetaDeg > 0);
+      ctxDot.stroke();
+      ctxDot.fillStyle = '#e2e8f0';
+      ctxDot.font = '11px monospace';
+      ctxDot.fillText(`θ = ${dotState.thetaDeg}°`, ox + 34 * Math.cos(radU - thetaRad/2), oy - 34 * Math.sin(radU - thetaRad/2));
+      ctxDot.restore();
+
+      drawArrow(ctxDot, ox, oy, ux, uy, '#38bdf8', 'u', 3.5);
+      drawArrow(ctxDot, ox, oy, vx, vy, '#f43f5e', 'v', 3.5);
+
+      document.getElementById('stat-dot-theta').innerText = `${dotState.thetaDeg.toFixed(1)}°`;
+      document.getElementById('stat-dot-cos').innerText = cosTheta.toFixed(3);
+      document.getElementById('stat-dot-proj').innerText = `${projLen.toFixed(2)} u (${(projLen >= 0 ? 'Misma dirección' : 'Dirección contraria')})`;
+      const resElem = document.getElementById('stat-dot-res');
+      resElem.innerText = `${dotProd >= 0 ? '+' : ''}${dotProd.toFixed(2)}`;
+      resElem.style.color = dotProd > 0.05 ? '#10b981' : (dotProd < -0.05 ? '#f43f5e' : '#fbbf24');
+
+      const insight = document.getElementById('dot-insight');
+      if (Math.abs(dotProd) < 0.05) {
+        insight.innerHTML = `<b>⭐ Ortogonales (θ = 90° o 270°):</b> El producto escalar es <b>CERO</b>. El vector <b>v</b> no proyecta nada sobre <b>u</b>.`;
+      } else if (dotProd > 0) {
+        insight.innerHTML = `<b>Agudo (θ &lt; 90°):</b> u · v &gt; 0. Ambos vectores cooperan. Proyección en sentido positivo de <b>u</b>.`;
+      } else {
+        insight.innerHTML = `<b>Obtuso (θ &gt; 90°):</b> u · v &lt; 0. Apuntan en direcciones contrarias. Proyección en sentido negativo.`;
+      }
+    }
+
+    function renderCross() {
+      const w = cCross.width, h = cCross.height;
+      const ox = w * 0.35, oy = h * 0.65;
+      ctxCross.clearRect(0, 0, w, h);
+      drawGrid(ctxCross, w, h, ox, oy);
+
+      const radU = crossState.angleU;
+      const radV = crossState.angleU - (crossState.thetaDeg * Math.PI / 180);
+
+      const u_dx = crossState.magU * scale * Math.cos(radU);
+      const u_dy = -crossState.magU * scale * Math.sin(radU);
+
+      const v_dx = crossState.magV * scale * Math.cos(radV);
+      const v_dy = -crossState.magV * scale * Math.sin(radV);
+
+      const ux = ox + u_dx;
+      const uy = oy + u_dy;
+      const vx = ox + v_dx;
+      const vy = oy + v_dy;
+
+      const px = ox + u_dx + v_dx;
+      const py = oy + u_dy + v_dy;
+
+      const thetaRad = crossState.thetaDeg * Math.PI / 180;
+      const sinTheta = Math.sin(thetaRad);
+      const area = crossState.magU * crossState.magV * Math.abs(sinTheta);
+      const sign = crossState.inverted ? -Math.sign(Math.sin(thetaRad) || 1) : Math.sign(Math.sin(thetaRad) || 1);
+
+      // Parallelogram Area
+      ctxCross.save();
+      ctxCross.fillStyle = 'rgba(16, 185, 129, 0.22)';
+      ctxCross.strokeStyle = '#10b981';
+      ctxCross.lineWidth = 1.5;
+      ctxCross.setLineDash([3, 3]);
+      ctxCross.beginPath();
+      ctxCross.moveTo(ox, oy);
+      ctxCross.lineTo(ux, uy);
+      ctxCross.lineTo(px, py);
+      ctxCross.lineTo(vx, vy);
+      ctxCross.closePath();
+      ctxCross.fill();
+      ctxCross.stroke();
+
+      const cx = (ox + ux + px + vx) / 4;
+      const cy = (oy + uy + py + vy) / 4;
+      ctxCross.setLineDash([]);
+      ctxCross.fillStyle = '#6ee7b7';
+      ctxCross.font = 'bold 12px monospace';
+      ctxCross.textAlign = 'center';
+      if (area > 0.3) {
+        ctxCross.fillText(`Área = ${area.toFixed(2)}`, cx, cy);
+      }
+      ctxCross.restore();
+
+      drawArrow(ctxCross, ox, oy, ux, uy, '#38bdf8', crossState.inverted ? 'v' : 'u', 3.5);
+      drawArrow(ctxCross, ox, oy, vx, vy, '#f43f5e', crossState.inverted ? 'u' : 'v', 3.5);
+
+      // 3D vector indicator
+      ctxCross.save();
+      const zMag = Math.min(60, area * 12);
+      if (zMag > 4) {
+        const isOut = sign >= 0;
+        ctxCross.fillStyle = '#10b981';
+        ctxCross.strokeStyle = '#ffffff';
+        ctxCross.lineWidth = 2;
+        ctxCross.beginPath();
+        ctxCross.arc(ox, oy, 14, 0, 2*Math.PI);
+        ctxCross.fill();
+        ctxCross.stroke();
+
+        ctxCross.fillStyle = '#0f172a';
+        ctxCross.font = 'bold 14px sans-serif';
+        ctxCross.textAlign = 'center';
+        ctxCross.textBaseline = 'middle';
+        ctxCross.fillText(isOut ? '⊙' : '⊗', ox, oy);
+
+        ctxCross.fillStyle = '#10b981';
+        ctxCross.font = 'bold 12px sans-serif';
+        ctxCross.textAlign = 'left';
+        ctxCross.fillText(isOut ? `u × v (sale +Z)` : `u × v (entra -Z)`, ox + 20, oy - 10);
+      }
+      ctxCross.restore();
+
+      // Arc
+      ctxCross.save();
+      ctxCross.strokeStyle = '#e2e8f0';
+      ctxCross.lineWidth = 1.5;
+      ctxCross.beginPath();
+      ctxCross.arc(ox, oy, 28, -radU, -radV, crossState.thetaDeg > 0);
+      ctxCross.stroke();
+      ctxCross.fillStyle = '#e2e8f0';
+      ctxCross.font = '11px monospace';
+      ctxCross.fillText(`θ = ${crossState.thetaDeg}°`, ox + 34 * Math.cos(radU - thetaRad/2), oy - 34 * Math.sin(radU - thetaRad/2));
+      ctxCross.restore();
+
+      document.getElementById('stat-cross-sin').innerText = Math.abs(sinTheta).toFixed(3);
+      document.getElementById('stat-cross-area').innerText = `${area.toFixed(2)} u²`;
+      const dirElem = document.getElementById('stat-cross-dir');
+      if (area < 0.05) {
+        dirElem.innerText = `Vector CERO (Vectores colineales / paralelos)`;
+        dirElem.style.color = '#fbbf24';
+      } else if (sign >= 0) {
+        dirElem.innerText = `Sale hacia ti (+Z) [Regla mano derecha] ⊙`;
+        dirElem.style.color = '#10b981';
+      } else {
+        dirElem.innerText = `Entra a la pantalla (-Z) [Regla mano derecha] ⊗`;
+        dirElem.style.color = '#f43f5e';
+      }
+
+      const insight = document.getElementById('cross-insight');
+      if (area < 0.05) {
+        insight.innerHTML = `<b>⭐ Colineales / Paralelos (θ = 0° o 180°):</b> El producto vectorial es <b>CERO</b>. No generan ningún plano ni área.`;
+      } else if (Math.abs(crossState.thetaDeg - 90) < 5 || Math.abs(crossState.thetaDeg - 270) < 5) {
+        insight.innerHTML = `<b>⭐ Perpendiculares (θ = 90°):</b> El producto vectorial alcanza su <b>MÁXIMA MAGNITUD</b> (‖u‖·‖v‖).`;
+      } else {
+        insight.innerHTML = `<b>Antisimetría:</b> u × v = -(v × u). El vector normal cambia de signo al invertir el orden.`;
+      }
+    }
+
+    function drawAll() {
+      renderDot();
+      renderCross();
+    }
+
+    document.getElementById('dot-mag-u').addEventListener('input', (e) => {
+      dotState.magU = parseFloat(e.target.value);
+      document.getElementById('dot-mag-u-val').innerText = dotState.magU.toFixed(1);
+      renderDot();
+    });
+    document.getElementById('dot-mag-v').addEventListener('input', (e) => {
+      dotState.magV = parseFloat(e.target.value);
+      document.getElementById('dot-mag-v-val').innerText = dotState.magV.toFixed(1);
+      renderDot();
+    });
+    document.getElementById('dot-angle').addEventListener('input', (e) => {
+      dotState.thetaDeg = parseInt(e.target.value);
+      document.getElementById('dot-angle-val').innerText = `${dotState.thetaDeg}°`;
+      renderDot();
+    });
+
+    document.getElementById('cross-mag-u').addEventListener('input', (e) => {
+      crossState.magU = parseFloat(e.target.value);
+      document.getElementById('cross-mag-u-val').innerText = crossState.magU.toFixed(1);
+      renderCross();
+    });
+    document.getElementById('cross-mag-v').addEventListener('input', (e) => {
+      crossState.magV = parseFloat(e.target.value);
+      document.getElementById('cross-mag-v-val').innerText = crossState.magV.toFixed(1);
+      renderCross();
+    });
+    document.getElementById('cross-angle').addEventListener('input', (e) => {
+      crossState.thetaDeg = parseInt(e.target.value);
+      document.getElementById('cross-angle-val').innerText = `${crossState.thetaDeg}°`;
+      renderCross();
+    });
+
+    function setDotPreset(deg) {
+      dotState.thetaDeg = deg;
+      document.getElementById('dot-angle').value = deg;
+      document.getElementById('dot-angle-val').innerText = `${deg}°`;
+      renderDot();
+    }
+
+    function setCrossPreset(deg) {
+      crossState.thetaDeg = deg;
+      document.getElementById('cross-angle').value = deg;
+      document.getElementById('cross-angle-val').innerText = `${deg}°`;
+      renderCross();
+    }
+
+    function swapCrossOrder() {
+      crossState.inverted = !crossState.inverted;
+      document.getElementById('swapBtn').innerText = crossState.inverted ? 'Invertido: v × u' : 'Original: u × v';
+      document.getElementById('swapBtn').classList.toggle('active-btn', crossState.inverted);
+      renderCross();
+    }
+
+    let dotAnimId = null;
+    function toggleDotAnim() {
+      dotState.animating = !dotState.animating;
+      document.getElementById('dotAnimBtn').innerText = dotState.animating ? '⏸ Pausar' : '▶ Animar Giro';
+      document.getElementById('dotAnimBtn').classList.toggle('active-btn', dotState.animating);
+      if (dotState.animating) {
+        function loop() {
+          if (!dotState.animating) return;
+          dotState.thetaDeg = (dotState.thetaDeg + 1) % 360;
+          document.getElementById('dot-angle').value = dotState.thetaDeg;
+          document.getElementById('dot-angle-val').innerText = `${dotState.thetaDeg}°`;
+          renderDot();
+          dotAnimId = requestAnimationFrame(loop);
+        }
+        loop();
+      } else {
+        cancelAnimationFrame(dotAnimId);
+      }
+    }
+
+    let crossAnimId = null;
+    function toggleCrossAnim() {
+      crossState.animating = !crossState.animating;
+      document.getElementById('crossAnimBtn').innerText = crossState.animating ? '⏸ Pausar' : '▶ Animar Giro';
+      document.getElementById('crossAnimBtn').classList.toggle('active-btn', crossState.animating);
+      if (crossState.animating) {
+        function loop() {
+          if (!crossState.animating) return;
+          crossState.thetaDeg = (crossState.thetaDeg + 1) % 360;
+          document.getElementById('cross-angle').value = crossState.thetaDeg;
+          document.getElementById('cross-angle-val').innerText = `${crossState.thetaDeg}°`;
+          renderCross();
+          crossAnimId = requestAnimationFrame(loop);
+        }
+        loop();
+      } else {
+        cancelAnimationFrame(crossAnimId);
+      }
+    }
+
+    resizeCanvases();
+    drawAll();
+  </script>
+</body>
+</html>

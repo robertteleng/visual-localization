@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Semana 1 — Álgebra lineal</title>
+<style>
+  @page { size: 210mm 280mm; margin: 0; }
+
+  :root {
+    --ink:      #1a3a8f;
+    --ink-dark: #12275e;
+    --red:      #d94f4f;
+    --green:    #1f8a5f;
+    --pink:     #c2306e;
+    --violet:   #7b3fa0;
+    --orange:   #e07b39;
+    --hl:       #fff59d;
+    --hl-pink:  #ffc9de;
+    --hl-green: #c8f0d8;
+    --line:     #d4e3f2;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; }
+
+  .sheet {
+    position: relative;
+    width: 210mm; height: 280mm;
+    padding: 19mm 13mm 12mm 25mm;
+    background: #fdfdfb;
+    page-break-after: always;
+    overflow: hidden;
+    font-family: "Bradley Hand", "Chalkboard SE", cursive;
+    color: var(--ink);
+    font-size: 11.4pt;
+    line-height: 6.2mm;
+  }
+  .sheet:last-child { page-break-after: auto; }
+
+  .rules { position: absolute; inset: 0; z-index: 0; }
+  .rules b { position: absolute; left: 0; right: 0; height: 0.16mm; background: var(--line); display: block; }
+  .sheet > *:not(.rules):not(.spiral) { position: relative; z-index: 1; }
+
+  .margin-line {
+    position: absolute; top: 0; bottom: 0; left: 19mm;
+    width: 0.45mm; background: var(--red); opacity: .5; z-index: 0;
+  }
+
+  .spiral {
+    position: absolute; top: 0; left: 0; right: 0; height: 11mm;
+    display: flex; justify-content: space-around; align-items: flex-start;
+    padding: 0 5mm; z-index: 2;
+  }
+  .spiral i {
+    display: block; width: 3mm; height: 8.4mm;
+    border: 0.6mm solid #3f4855; border-radius: 42%;
+    background: linear-gradient(180deg,#9aa4b2,#4a5361);
+  }
+
+  .head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11.2pt; color: var(--ink-dark); margin-bottom: 1.5mm;
+  }
+
+  h1.title {
+    font-size: 22pt; margin: 0 0 0.5mm 0; color: var(--ink-dark);
+    font-weight: normal; display: flex; align-items: center; gap: 3mm;
+    line-height: 10.5mm;
+  }
+  h1.title .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 8.4mm; height: 8.4mm; flex: 0 0 8.4mm;
+    border: 0.55mm solid var(--green); border-radius: 50%; font-size: 13pt;
+  }
+  .squiggle { margin: 0 0 2.5mm 11.4mm; }
+
+  h2.sec {
+    font-size: 12.4pt; margin: 2.4mm 0 0.6mm 0; font-weight: normal;
+    color: var(--ink-dark); line-height: 6mm;
+  }
+  h2.sec::before { content: "→ "; color: var(--ink); }
+  h2.sec span {
+    background: linear-gradient(180deg, transparent 40%, var(--hl) 40%, var(--hl) 93%, transparent 93%);
+    padding: 0 1.2mm;
+  }
+  h2.sec.pink span  { background: linear-gradient(180deg, transparent 40%, var(--hl-pink) 40%, var(--hl-pink) 93%, transparent 93%); }
+  h2.sec.green span { background: linear-gradient(180deg, transparent 40%, var(--hl-green) 40%, var(--hl-green) 93%, transparent 93%); }
+
+  ul { margin: 0 0 1.2mm 0; padding-left: 6mm; list-style: none; }
+  li { position: relative; }
+  li::before { content: "•"; position: absolute; left: -3.6mm; color: var(--ink); }
+  p { margin: 0 0 1mm 0; }
+  .ml { margin-left: 4mm; }
+
+  .two { display: flex; gap: 5mm; align-items: flex-start; }
+  .two > * { flex: 1 1 0; min-width: 0; }
+  .divider { border-left: 0.3mm solid #9db8d4; padding-left: 4mm; }
+
+  .formula {
+    border: 0.4mm solid var(--green); border-radius: 1mm;
+    padding: 1.2mm 3mm; margin: 1mm 0 1.6mm 0;
+    background: rgba(255,255,255,.6); line-height: 5.6mm;
+    text-align: center; font-size: 12pt;
+  }
+  .formula.blue { border-color: var(--ink); }
+  .formula.pink { border-color: var(--pink); }
+  .cm { color: #8592a3; }
+  .kw { color: var(--pink); }
+
+  table {
+    width: 100%; border-collapse: collapse; table-layout: fixed;
+    margin: 1mm 0 1.6mm 0; font-size: 10.2pt; line-height: 5.2mm;
+  }
+  th, td {
+    border: 0.3mm solid var(--ink); padding: 0.5mm 1.4mm;
+    text-align: left; overflow-wrap: break-word;
+  }
+  th { color: var(--pink); font-weight: normal; }
+  .indent { margin-left: 4mm; }
+
+  .cloud {
+    border: 0.45mm solid var(--violet); border-radius: 10mm;
+    padding: 1.6mm 4mm; margin: 1.6mm 0; text-align: center;
+    color: var(--violet); line-height: 5.4mm; font-size: 10.8pt;
+  }
+  .dashbox {
+    border: 0.4mm dashed var(--pink); border-radius: 1.5mm;
+    padding: 1.4mm 2.5mm; margin: 1.4mm 0; line-height: 5.4mm; font-size: 10.8pt;
+  }
+  .dashbox .tt {
+    color: var(--pink);
+    background: linear-gradient(180deg, transparent 40%, var(--hl-pink) 40%, var(--hl-pink) 93%, transparent 93%);
+  }
+  .tipbox {
+    border: 0.4mm solid var(--orange); border-radius: 1.5mm;
+    padding: 1.4mm 2.5mm; margin: 1.4mm 0 0 0; line-height: 5.4mm;
+    font-size: 10.8pt; color: #a35a1c;
+  }
+  .warn {
+    border: 0.4mm solid var(--red); border-radius: 1.5mm;
+    padding: 1.4mm 2.5mm; margin: 1.4mm 0; line-height: 5.4mm;
+    font-size: 10.6pt; color: #a52a2a;
+  }
+  .star::before { content: "☆ "; color: var(--violet); }
+  svg { display: block; margin: 0 auto; max-width: 100%; }
+  .cap { text-align: center; color: var(--violet); font-size: 10.8pt; margin: 0 0 0.5mm 0; }
+  .rc { counter-reset: rq; }
+  .rc p { margin: 0 0 1.4mm 0; padding-left: 7mm; position: relative; }
+  .rc p::before {
+    counter-increment: rq; content: counter(rq);
+    position: absolute; left: 0; top: 0;
+    width: 5mm; height: 5mm; border: 0.4mm solid var(--violet);
+    border-radius: 50%; text-align: center; line-height: 4.6mm;
+    font-size: 9.5pt; color: var(--violet);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ P1 · Día 1 ============ -->
+<section class="sheet">
+  <div class="rules"><b style="top:26mm"></b><b style="top:32.2mm"></b><b style="top:38.4mm"></b><b style="top:44.6mm"></b><b style="top:50.8mm"></b><b style="top:57mm"></b><b style="top:63.2mm"></b><b style="top:69.4mm"></b><b style="top:75.6mm"></b><b style="top:81.8mm"></b><b style="top:88mm"></b><b style="top:94.2mm"></b><b style="top:100.4mm"></b><b style="top:106.6mm"></b><b style="top:112.8mm"></b><b style="top:119mm"></b><b style="top:125.2mm"></b><b style="top:131.4mm"></b><b style="top:137.6mm"></b><b style="top:143.8mm"></b><b style="top:150mm"></b><b style="top:156.2mm"></b><b style="top:162.4mm"></b><b style="top:168.6mm"></b><b style="top:174.8mm"></b><b style="top:181mm"></b><b style="top:187.2mm"></b><b style="top:193.4mm"></b><b style="top:199.6mm"></b><b style="top:205.8mm"></b><b style="top:212mm"></b><b style="top:218.2mm"></b><b style="top:224.4mm"></b><b style="top:230.6mm"></b><b style="top:236.8mm"></b><b style="top:243mm"></b><b style="top:249.2mm"></b><b style="top:255.4mm"></b><b style="top:261.6mm"></b><b style="top:267.8mm"></b></div>
+  <div class="margin-line"></div>
+  <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="head"><div>📐 Semana 1 · Álgebra lineal — Día 1/5</div><div>visual-localization</div></div>
+  <h1 class="title"><span class="num">1</span> La matriz ES la transformación</h1>
+  <svg class="squiggle" width="96mm" height="2.4mm" viewBox="0 0 200 7"><path d="M0,5 Q5,0 10,5 T20,5 T30,5 T40,5 T50,5 T60,5 T70,5 T80,5 T90,5 T100,5 T110,5 T120,5 T130,5 T140,5 T150,5 T160,5 T170,5 T180,5 T190,5 T200,5" fill="none" stroke="#1f8a5f" stroke-width="1.6"/></svg>
+
+  <div class="two">
+    <div>
+      <h2 class="sec"><span>Vector (sentido formal)</span></h2>
+      <p class="ml">Elemento de un espacio vectorial: cerrado bajo suma y producto por escalar.</p>
+      <p class="ml">Ni “flecha” ni “lista de números” — eso son <b>representaciones</b> en una base.</p>
+    </div>
+    <div class="divider">
+      <h2 class="sec"><span>Span</span></h2>
+      <p>Todas las combinaciones lineales de un conjunto.</p>
+      <p><b>Siempre contiene el origen</b> (todos los coeficientes = 0).</p>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>Independencia lineal — definición formal</span></h2>
+  <div class="formula blue">a₁v₁ + a₂v₂ + … + aₙvₙ = 0 &nbsp;⟹&nbsp; todos los aᵢ = 0</div>
+  <p class="ml">Preferible a “ninguno es combinación de los otros”: esta es <b>verificable</b> —
+  resuelves el sistema homogéneo y miras si hay solución no trivial.</p>
+
+  <div class="two">
+    <div>
+      <h2 class="sec green"><span>Base y dimensión</span></h2>
+      <ul>
+        <li><b>Base:</b> conjunto independiente que genera el espacio</li>
+        <li><b>Dimensión:</b> cardinal de la base</li>
+        <li>Todas las bases tienen el mismo cardinal</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="sec green"><span>Transformación lineal</span></h2>
+      <p>Las <b>dos</b> propiedades que la definen:</p>
+      <div class="formula">T(u + v) = T(u) + T(v)<br>T(a·v) = a·T(v)</div>
+    </div>
+  </div>
+
+  <h2 class="sec pink"><span>Las columnas son las imágenes de la base</span></h2>
+  <svg width="170mm" height="56mm" viewBox="0 0 600 200">
+    <defs><marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#1a3a8f"/></marker>
+          <marker id="arg" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#1f8a5f"/></marker>
+          <marker id="arp" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#c2306e"/></marker></defs>
+
+    <!-- ejes izquierda -->
+    <g stroke="#b9c7da" stroke-width="1"><path d="M40,170 L200,170"/><path d="M40,170 L40,30"/></g>
+    <rect x="40" y="110" width="60" height="60" fill="#fff59d" fill-opacity=".45" stroke="#e07b39" stroke-width="1.2"/>
+    <path d="M40,170 L100,170" stroke="#1f8a5f" stroke-width="2.4" marker-end="url(#arg)"/>
+    <path d="M40,170 L40,110" stroke="#c2306e" stroke-width="2.4" marker-end="url(#arp)"/>
+    <text x="104" y="184" font-size="14" fill="#1f8a5f" font-family="Bradley Hand">e₁</text>
+    <text x="18" y="106" font-size="14" fill="#c2306e" font-family="Bradley Hand">e₂</text>
+    <text x="120" y="26" font-size="14" fill="#12275e" font-family="Bradley Hand">cuadrado unidad</text>
+
+    <!-- flecha central -->
+    <path d="M225,100 L295,100" stroke="#1a3a8f" stroke-width="2" fill="none" marker-end="url(#ar1)"/>
+    <text x="260" y="88" font-size="15" fill="#1a3a8f" text-anchor="middle" font-family="Bradley Hand">A</text>
+
+    <!-- ejes derecha -->
+    <g stroke="#b9c7da" stroke-width="1"><path d="M330,170 L560,170"/><path d="M330,170 L330,30"/></g>
+    <polygon points="330,170 420,140 480,70 390,100" fill="#fff59d" fill-opacity=".45" stroke="#e07b39" stroke-width="1.2"/>
+    <path d="M330,170 L420,140" stroke="#1f8a5f" stroke-width="2.4" marker-end="url(#arg)"/>
+    <path d="M330,170 L390,100" stroke="#c2306e" stroke-width="2.4" marker-end="url(#arp)"/>
+    <text x="428" y="150" font-size="14" fill="#1f8a5f" font-family="Bradley Hand">A e₁ = col₁</text>
+    <text x="356" y="90" font-size="14" fill="#c2306e" font-family="Bradley Hand">A e₂ = col₂</text>
+    <text x="410" y="26" font-size="14" fill="#12275e" font-family="Bradley Hand">imagen</text>
+  </svg>
+
+  <div class="cloud">Leer una matriz = leer <b>adónde van</b> e₁, e₂, … &nbsp;Sin multiplicar nada 🙂</div>
+
+  <div class="two">
+    <div>
+      <h2 class="sec"><span>Rotación 2D</span></h2>
+      <div class="formula pink">R(θ) = ⎡cos θ &nbsp;−sin θ⎤<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⎣sin θ &nbsp;&nbsp;&nbsp;cos θ⎦</div>
+      <p style="font-size:10pt">Col 1 = adónde va e₁ · Col 2 = adónde va e₂</p>
+    </div>
+    <div class="warn">
+      <b>La traslación NO es lineal</b><br>
+      T(0) = 0 se deduce de las dos propiedades.<br>
+      La traslación mueve el origen ⟹ es <b>afín</b>.<br>
+      Por eso existen las coordenadas homogéneas → <b>Semana 6</b>.
+    </div>
+  </div>
+</section>
+
+<!-- ============ P2 · Día 2 ============ -->
+<section class="sheet">
+  <div class="rules"><b style="top:26mm"></b><b style="top:32.2mm"></b><b style="top:38.4mm"></b><b style="top:44.6mm"></b><b style="top:50.8mm"></b><b style="top:57mm"></b><b style="top:63.2mm"></b><b style="top:69.4mm"></b><b style="top:75.6mm"></b><b style="top:81.8mm"></b><b style="top:88mm"></b><b style="top:94.2mm"></b><b style="top:100.4mm"></b><b style="top:106.6mm"></b><b style="top:112.8mm"></b><b style="top:119mm"></b><b style="top:125.2mm"></b><b style="top:131.4mm"></b><b style="top:137.6mm"></b><b style="top:143.8mm"></b><b style="top:150mm"></b><b style="top:156.2mm"></b><b style="top:162.4mm"></b><b style="top:168.6mm"></b><b style="top:174.8mm"></b><b style="top:181mm"></b><b style="top:187.2mm"></b><b style="top:193.4mm"></b><b style="top:199.6mm"></b><b style="top:205.8mm"></b><b style="top:212mm"></b><b style="top:218.2mm"></b><b style="top:224.4mm"></b><b style="top:230.6mm"></b><b style="top:236.8mm"></b><b style="top:243mm"></b><b style="top:249.2mm"></b><b style="top:255.4mm"></b><b style="top:261.6mm"></b><b style="top:267.8mm"></b></div>
+  <div class="margin-line"></div>
+  <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="head"><div>📐 Semana 1 · Álgebra lineal — Día 2/5</div><div>visual-localization</div></div>
+  <h1 class="title"><span class="num">2</span> Producto, inversa, determinante</h1>
+  <svg class="squiggle" width="100mm" height="2.4mm" viewBox="0 0 200 7"><path d="M0,5 Q5,0 10,5 T20,5 T30,5 T40,5 T50,5 T60,5 T70,5 T80,5 T90,5 T100,5 T110,5 T120,5 T130,5 T140,5 T150,5 T160,5 T170,5 T180,5 T190,5 T200,5" fill="none" stroke="#1f8a5f" stroke-width="1.6"/></svg>
+
+  <h2 class="sec"><span>Producto matricial = composición</span></h2>
+  <div class="two">
+    <div>
+      <div class="formula blue">(AB)v = A(Bv)</div>
+      <p class="ml">Primero actúa <b>B</b>, luego <b>A</b>. Se lee de derecha a izquierda.</p>
+      <div class="dashbox">
+        <span class="tt">Por eso AB ≠ BA</span><br>
+        Rotar-luego-escalar ≠ escalar-luego-rotar. El orden cambia el resultado geométrico.
+      </div>
+    </div>
+    <div>
+      <svg width="80mm" height="34mm" viewBox="0 0 290 124">
+        <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#1a3a8f"/></marker></defs>
+        <rect x="8" y="46" width="58" height="34" rx="3" fill="#fff" stroke="#1a3a8f" stroke-width="1.4"/>
+        <text x="37" y="68" font-size="14" fill="#1a3a8f" text-anchor="middle" font-family="Bradley Hand">v</text>
+        <path d="M70,63 L104,63" stroke="#1a3a8f" stroke-width="1.6" fill="none" marker-end="url(#ar2)"/>
+        <text x="87" y="52" font-size="13" fill="#c2306e" text-anchor="middle" font-family="Bradley Hand">B</text>
+        <rect x="108" y="46" width="58" height="34" rx="3" fill="#e8f6ee" stroke="#1f8a5f" stroke-width="1.4"/>
+        <text x="137" y="68" font-size="14" fill="#1f8a5f" text-anchor="middle" font-family="Bradley Hand">Bv</text>
+        <path d="M170,63 L204,63" stroke="#1a3a8f" stroke-width="1.6" fill="none" marker-end="url(#ar2)"/>
+        <text x="187" y="52" font-size="13" fill="#c2306e" text-anchor="middle" font-family="Bradley Hand">A</text>
+        <rect x="208" y="46" width="72" height="34" rx="3" fill="#fdfbe8" stroke="#e07b39" stroke-width="1.4"/>
+        <text x="244" y="68" font-size="14" fill="#e07b39" text-anchor="middle" font-family="Bradley Hand">A(Bv)</text>
+        <text x="145" y="112" font-size="13" fill="#12275e" text-anchor="middle" font-family="Bradley Hand">se lee de derecha a izquierda</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sec pink"><span>Determinante = factor de área con signo</span></h2>
+  <svg width="176mm" height="46mm" viewBox="0 0 620 164">
+    <g stroke="#b9c7da" stroke-width="1">
+      <path d="M20,130 L140,130"/><path d="M20,130 L20,30"/>
+      <path d="M170,130 L290,130"/><path d="M170,130 L170,30"/>
+      <path d="M320,130 L440,130"/><path d="M320,130 L320,30"/>
+      <path d="M470,130 L600,130"/><path d="M470,130 L470,30"/>
+    </g>
+    <rect x="20" y="86" width="44" height="44" fill="#c8f0d8" fill-opacity=".7" stroke="#1f8a5f" stroke-width="1.4"/>
+    <text x="62" y="152" font-size="13" fill="#1f8a5f" text-anchor="middle" font-family="Bradley Hand">det = 1</text>
+    <text x="62" y="22" font-size="12" fill="#12275e" text-anchor="middle" font-family="Bradley Hand">área intacta</text>
+
+    <rect x="170" y="42" width="88" height="88" fill="#fff59d" fill-opacity=".7" stroke="#e07b39" stroke-width="1.4"/>
+    <text x="214" y="152" font-size="13" fill="#e07b39" text-anchor="middle" font-family="Bradley Hand">det = 2</text>
+    <text x="214" y="22" font-size="12" fill="#12275e" text-anchor="middle" font-family="Bradley Hand">área ×2</text>
+
+    <polygon points="320,130 408,130 364,86 276,86" fill="#e6efff" fill-opacity=".8" stroke="#1a3a8f" stroke-width="1.4"/>
+    <text x="366" y="152" font-size="13" fill="#1a3a8f" text-anchor="middle" font-family="Bradley Hand">det = −1</text>
+    <text x="366" y="22" font-size="12" fill="#12275e" text-anchor="middle" font-family="Bradley Hand">orientación ↔</text>
+
+    <path d="M470,130 L580,96" stroke="#d94f4f" stroke-width="3.4"/>
+    <text x="530" y="152" font-size="13" fill="#d94f4f" text-anchor="middle" font-family="Bradley Hand">det = 0</text>
+    <text x="530" y="22" font-size="12" fill="#12275e" text-anchor="middle" font-family="Bradley Hand">COLAPSA</text>
+  </svg>
+
+  <div class="two">
+    <div>
+      <h2 class="sec green"><span>det = 0 ⟹ no hay inversa</span></h2>
+      <p class="ml">La transformación aplasta el espacio a un subespacio menor.</p>
+      <p class="ml"><b>Información destruida ⟹ no se puede deshacer.</b></p>
+    </div>
+    <div>
+      <h2 class="sec green"><span>Propiedad clave</span></h2>
+      <div class="formula">det(AB) = det(A) · det(B)</div>
+      <p style="font-size:10pt">Coherente: escalas de área que se multiplican al componer.</p>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>Todas son la misma condición</span></h2>
+  <table class="indent">
+    <colgroup><col style="width:50%"><col style="width:50%"></colgroup>
+    <tr><th>Existe A⁻¹ ⟺</th><th>Equivalente a…</th></tr>
+    <tr><td>det(A) ≠ 0</td><td>Rango completo</td></tr>
+    <tr><td>Espacio nulo trivial (solo 0)</td><td>Columnas independientes</td></tr>
+    <tr><td>Ax = b tiene solución única</td><td>No colapsa ninguna dimensión</td></tr>
+  </table>
+  <div class="tipbox">☆ Dicho de cinco formas distintas, es <b>la misma</b> propiedad. Reconocerlo ahorra tiempo en entrevista.</div>
+</section>
+
+<!-- ============ P3 · Día 3 ============ -->
+<section class="sheet">
+  <div class="rules"><b style="top:26mm"></b><b style="top:32.2mm"></b><b style="top:38.4mm"></b><b style="top:44.6mm"></b><b style="top:50.8mm"></b><b style="top:57mm"></b><b style="top:63.2mm"></b><b style="top:69.4mm"></b><b style="top:75.6mm"></b><b style="top:81.8mm"></b><b style="top:88mm"></b><b style="top:94.2mm"></b><b style="top:100.4mm"></b><b style="top:106.6mm"></b><b style="top:112.8mm"></b><b style="top:119mm"></b><b style="top:125.2mm"></b><b style="top:131.4mm"></b><b style="top:137.6mm"></b><b style="top:143.8mm"></b><b style="top:150mm"></b><b style="top:156.2mm"></b><b style="top:162.4mm"></b><b style="top:168.6mm"></b><b style="top:174.8mm"></b><b style="top:181mm"></b><b style="top:187.2mm"></b><b style="top:193.4mm"></b><b style="top:199.6mm"></b><b style="top:205.8mm"></b><b style="top:212mm"></b><b style="top:218.2mm"></b><b style="top:224.4mm"></b><b style="top:230.6mm"></b><b style="top:236.8mm"></b><b style="top:243mm"></b><b style="top:249.2mm"></b><b style="top:255.4mm"></b><b style="top:261.6mm"></b><b style="top:267.8mm"></b></div>
+  <div class="margin-line"></div>
+  <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="head"><div>📐 Semana 1 · Álgebra lineal — Día 3/5</div><div>visual-localization</div></div>
+  <h1 class="title"><span class="num">3</span> Subespacios, rango, nulo</h1>
+  <svg class="squiggle" width="88mm" height="2.4mm" viewBox="0 0 200 7"><path d="M0,5 Q5,0 10,5 T20,5 T30,5 T40,5 T50,5 T60,5 T70,5 T80,5 T90,5 T100,5 T110,5 T120,5 T130,5 T140,5 T150,5 T160,5 T170,5 T180,5 T190,5 T200,5" fill="none" stroke="#1f8a5f" stroke-width="1.6"/></svg>
+
+  <h2 class="sec"><span>Los cuatro subespacios &nbsp;<span style="font-size:10pt">(A es m×n, rango r)</span></span></h2>
+  <table class="indent">
+    <colgroup><col style="width:30%"><col style="width:28%"><col style="width:18%"><col style="width:24%"></colgroup>
+    <tr><th>Subespacio</th><th>Definición</th><th>Vive en</th><th>Dimensión</th></tr>
+    <tr><td>Columna (imagen)</td><td>span de columnas</td><td>ℝᵐ</td><td>r</td></tr>
+    <tr><td><b>Nulo (kernel)</b></td><td>{x : Ax = 0}</td><td>ℝⁿ</td><td><b>n − r</b></td></tr>
+    <tr><td>Fila</td><td>span de filas</td><td>ℝⁿ</td><td>r</td></tr>
+    <tr><td>Nulo izquierdo</td><td>{y : Aᵀy = 0}</td><td>ℝᵐ</td><td>m − r</td></tr>
+  </table>
+
+  <h2 class="sec pink"><span>Teorema rango-nulidad</span></h2>
+  <div class="formula pink">rango(A) + dim(nulo(A)) = n &nbsp;&nbsp;<span style="font-size:10pt">(nº de COLUMNAS)</span></div>
+
+  <svg width="150mm" height="42mm" viewBox="0 0 540 150">
+    <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#1a3a8f"/></marker>
+          <marker id="ar3r" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#d94f4f"/></marker></defs>
+    <ellipse cx="90" cy="75" rx="66" ry="60" fill="#e6efff" fill-opacity=".55" stroke="#1a3a8f" stroke-width="1.5"/>
+    <text x="90" y="26" font-size="14" fill="#1a3a8f" text-anchor="middle" font-family="Bradley Hand">ℝⁿ (entrada)</text>
+    <ellipse cx="90" cy="104" rx="40" ry="24" fill="#ffd9d9" fill-opacity=".8" stroke="#d94f4f" stroke-width="1.4"/>
+    <text x="90" y="102" font-size="12" fill="#d94f4f" text-anchor="middle" font-family="Bradley Hand">espacio nulo</text>
+    <text x="90" y="116" font-size="11" fill="#d94f4f" text-anchor="middle" font-family="Bradley Hand">dim = n − r</text>
+    <text x="90" y="62" font-size="12" fill="#1a3a8f" text-anchor="middle" font-family="Bradley Hand">sobrevive</text>
+    <text x="90" y="76" font-size="11" fill="#1a3a8f" text-anchor="middle" font-family="Bradley Hand">dim = r</text>
+
+    <path d="M162,60 L280,60" stroke="#1a3a8f" stroke-width="1.7" fill="none" marker-end="url(#ar3)"/>
+    <text x="221" y="50" font-size="14" fill="#1a3a8f" text-anchor="middle" font-family="Bradley Hand">A</text>
+    <path d="M136,108 L280,124" stroke="#d94f4f" stroke-width="1.7" fill="none" marker-end="url(#ar3r)" stroke-dasharray="4 3"/>
+    <text x="212" y="140" font-size="12" fill="#d94f4f" text-anchor="middle" font-family="Bradley Hand">todo esto → 0</text>
+
+    <ellipse cx="400" cy="75" rx="66" ry="60" fill="#e8f6ee" fill-opacity=".55" stroke="#1f8a5f" stroke-width="1.5"/>
+    <text x="400" y="26" font-size="14" fill="#1f8a5f" text-anchor="middle" font-family="Bradley Hand">ℝᵐ (salida)</text>
+    <ellipse cx="400" cy="66" rx="42" ry="26" fill="#c8f0d8" fill-opacity=".8" stroke="#1f8a5f" stroke-width="1.4"/>
+    <text x="400" y="64" font-size="12" fill="#1f8a5f" text-anchor="middle" font-family="Bradley Hand">esp. columna</text>
+    <text x="400" y="78" font-size="11" fill="#1f8a5f" text-anchor="middle" font-family="Bradley Hand">dim = r</text>
+    <circle cx="400" cy="124" r="4" fill="#d94f4f"/>
+    <text x="418" y="128" font-size="12" fill="#d94f4f" font-family="Bradley Hand">0</text>
+  </svg>
+
+  <div class="cloud">Cada dimensión de entrada <b>o sobrevive</b> (cuenta para el rango) <b>o se aplasta a cero</b> (cuenta para el nulo). No hay tercera opción.</div>
+
+  <div class="two">
+    <div>
+      <h2 class="sec green"><span>Rango deficiente</span></h2>
+      <p class="ml">r &lt; min(m, n) ⟹ colapsa dimensiones.</p>
+      <p class="ml">El <b>espacio nulo</b> te dice exactamente qué direcciones desaparecen.</p>
+    </div>
+    <div class="dashbox">
+      <span class="tt">⚠ Rango por filas = rango por columnas</span><br>
+      Siempre. Es el mismo número r. No es obvio, pero es un teorema.
+    </div>
+  </div>
+
+  <div class="tipbox">
+    ⭐ <b>Puente a la Semana 7:</b> la matriz A de la DLT (homografía) tiene rango deficiente
+    <b>a propósito</b>, y la solución que buscas vive en su <b>espacio nulo</b>.
+    Este día es el cimiento de todo el bloque geométrico.
+  </div>
+</section>
+
+<!-- ============ P4 · Día 4 ============ -->
+<section class="sheet">
+  <div class="rules"><b style="top:26mm"></b><b style="top:32.2mm"></b><b style="top:38.4mm"></b><b style="top:44.6mm"></b><b style="top:50.8mm"></b><b style="top:57mm"></b><b style="top:63.2mm"></b><b style="top:69.4mm"></b><b style="top:75.6mm"></b><b style="top:81.8mm"></b><b style="top:88mm"></b><b style="top:94.2mm"></b><b style="top:100.4mm"></b><b style="top:106.6mm"></b><b style="top:112.8mm"></b><b style="top:119mm"></b><b style="top:125.2mm"></b><b style="top:131.4mm"></b><b style="top:137.6mm"></b><b style="top:143.8mm"></b><b style="top:150mm"></b><b style="top:156.2mm"></b><b style="top:162.4mm"></b><b style="top:168.6mm"></b><b style="top:174.8mm"></b><b style="top:181mm"></b><b style="top:187.2mm"></b><b style="top:193.4mm"></b><b style="top:199.6mm"></b><b style="top:205.8mm"></b><b style="top:212mm"></b><b style="top:218.2mm"></b><b style="top:224.4mm"></b><b style="top:230.6mm"></b><b style="top:236.8mm"></b><b style="top:243mm"></b><b style="top:249.2mm"></b><b style="top:255.4mm"></b><b style="top:261.6mm"></b><b style="top:267.8mm"></b></div>
+  <div class="margin-line"></div>
+  <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="head"><div>📐 Semana 1 · Álgebra lineal — Día 4/5</div><div>visual-localization</div></div>
+  <h1 class="title"><span class="num">4</span> Ortogonalidad y proyección</h1>
+  <svg class="squiggle" width="92mm" height="2.4mm" viewBox="0 0 200 7"><path d="M0,5 Q5,0 10,5 T20,5 T30,5 T40,5 T50,5 T60,5 T70,5 T80,5 T90,5 T100,5 T110,5 T120,5 T130,5 T140,5 T150,5 T160,5 T170,5 T180,5 T190,5 T200,5" fill="none" stroke="#1f8a5f" stroke-width="1.6"/></svg>
+
+  <div class="two">
+    <div>
+      <h2 class="sec"><span>Producto escalar</span></h2>
+      <div class="formula blue">u·v = uᵀv = ‖u‖‖v‖ cos θ</div>
+      <p class="ml">Es la operación base de:</p>
+      <ul>
+        <li>una <b>capa densa</b> (neurona = escalar + sesgo)</li>
+        <li>la <b>comparación de descriptores</b> → S7, S8</li>
+      </ul>
+      <p class="ml"><b>Ortogonal:</b> u·v = 0</p>
+    </div>
+    <div>
+      <div class="cap">Proyección ortogonal</div>
+      <svg width="76mm" height="42mm" viewBox="0 0 280 152">
+        <defs><marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#1a3a8f"/></marker>
+              <marker id="ar4g" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#1f8a5f"/></marker></defs>
+        <path d="M20,120 L260,120" stroke="#1f8a5f" stroke-width="1.6" marker-end="url(#ar4g)"/>
+        <text x="250" y="138" font-size="14" fill="#1f8a5f" font-family="Bradley Hand">u</text>
+        <path d="M20,120 L160,34" stroke="#1a3a8f" stroke-width="2.2" marker-end="url(#ar4)"/>
+        <text x="96" y="60" font-size="14" fill="#1a3a8f" font-family="Bradley Hand">v</text>
+        <path d="M20,120 L160,120" stroke="#c2306e" stroke-width="3.2"/>
+        <text x="84" y="140" font-size="13" fill="#c2306e" font-family="Bradley Hand">proj_u(v)</text>
+        <path d="M160,34 L160,120" stroke="#8592a3" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <path d="M148,120 L148,108 L160,108" fill="none" stroke="#8592a3" stroke-width="1.2"/>
+        <text x="176" y="80" font-size="12" fill="#8592a3" font-family="Bradley Hand">residuo</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sec pink"><span>Fórmulas de proyección</span></h2>
+  <div class="two">
+    <div>
+      <p style="text-align:center;font-size:10.4pt">sobre un <b>vector</b> u</p>
+      <div class="formula">proj_u(v) = (u·v / u·u) · u</div>
+    </div>
+    <div>
+      <p style="text-align:center;font-size:10.4pt">sobre un <b>subespacio</b> (cols de U)</p>
+      <div class="formula">proj_U(v) = U(UᵀU)⁻¹Uᵀ v</div>
+    </div>
+  </div>
+  <p class="ml">Si las columnas de U son <b>ortonormales</b>: UᵀU = I y se reduce a <b>UUᵀv</b>.</p>
+
+  <div class="two">
+    <div>
+      <h2 class="sec green"><span>Similitud coseno</span></h2>
+      <div class="formula">cos θ = (u·v) / (‖u‖‖v‖)</div>
+      <p class="ml">Mide <b>dirección</b>, ignora magnitud. Por eso se usa con descriptores:
+      importa el patrón, no la intensidad.</p>
+    </div>
+    <div class="divider">
+      <h2 class="sec green"><span>Dato de alta dimensión</span></h2>
+      <p>Dos vectores aleatorios en dimensión alta son <b>casi siempre casi ortogonales</b>.</p>
+      <p style="font-size:10pt">Reaparece en S8 al hablar de espacios de descriptores.</p>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>Normas — cuál y por qué</span></h2>
+  <table class="indent">
+    <colgroup><col style="width:22%"><col style="width:26%"><col style="width:52%"></colgroup>
+    <tr><th>Norma</th><th>Fórmula</th><th>Se usa en</th></tr>
+    <tr><td>L1 (Manhattan)</td><td>Σ|xᵢ|</td><td>Regularización dispersa → S4</td></tr>
+    <tr><td>L2 (euclídea)</td><td>√(Σxᵢ²)</td><td>Descriptores float: SIFT → S7</td></tr>
+    <tr><td>Hamming</td><td>nº de bits distintos</td><td>Descriptores binarios: ORB → S7</td></tr>
+  </table>
+
+  <div class="tipbox">
+    ☆ <b>Por qué Hamming con ORB:</b> el descriptor es binario ⟹ XOR + popcount, una instrucción
+    de CPU. Barato en embarcado. L2 sobre floats es órdenes de magnitud más caro.
+    <b>Esta es respuesta de entrevista.</b>
+  </div>
+</section>
+
+<!-- ============ P5 · Día 5 ============ -->
+<section class="sheet">
+  <div class="rules"><b style="top:26mm"></b><b style="top:32.2mm"></b><b style="top:38.4mm"></b><b style="top:44.6mm"></b><b style="top:50.8mm"></b><b style="top:57mm"></b><b style="top:63.2mm"></b><b style="top:69.4mm"></b><b style="top:75.6mm"></b><b style="top:81.8mm"></b><b style="top:88mm"></b><b style="top:94.2mm"></b><b style="top:100.4mm"></b><b style="top:106.6mm"></b><b style="top:112.8mm"></b><b style="top:119mm"></b><b style="top:125.2mm"></b><b style="top:131.4mm"></b><b style="top:137.6mm"></b><b style="top:143.8mm"></b><b style="top:150mm"></b><b style="top:156.2mm"></b><b style="top:162.4mm"></b><b style="top:168.6mm"></b><b style="top:174.8mm"></b><b style="top:181mm"></b><b style="top:187.2mm"></b><b style="top:193.4mm"></b><b style="top:199.6mm"></b><b style="top:205.8mm"></b><b style="top:212mm"></b><b style="top:218.2mm"></b><b style="top:224.4mm"></b><b style="top:230.6mm"></b><b style="top:236.8mm"></b><b style="top:243mm"></b><b style="top:249.2mm"></b><b style="top:255.4mm"></b><b style="top:261.6mm"></b><b style="top:267.8mm"></b></div>
+  <div class="margin-line"></div>
+  <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="head"><div>📐 Semana 1 · Álgebra lineal — Día 5/5</div><div>visual-localization</div></div>
+  <h1 class="title"><span class="num">5</span> Mínimos cuadrados y Ax = 0</h1>
+  <svg class="squiggle" width="98mm" height="2.4mm" viewBox="0 0 200 7"><path d="M0,5 Q5,0 10,5 T20,5 T30,5 T40,5 T50,5 T60,5 T70,5 T80,5 T90,5 T100,5 T110,5 T120,5 T130,5 T140,5 T150,5 T160,5 T170,5 T180,5 T190,5 T200,5" fill="none" stroke="#1f8a5f" stroke-width="1.6"/></svg>
+
+  <h2 class="sec"><span>Sistema sobredeterminado &nbsp;Ax ≈ b &nbsp;(m &gt; n)</span></h2>
+  <div class="two">
+    <div>
+      <div class="formula blue">AᵀA x̂ = Aᵀb<br><span style="font-size:10.5pt">x̂ = (AᵀA)⁻¹Aᵀ b</span></div>
+      <p class="ml"><b>Pseudoinversa:</b> A⁺ = (AᵀA)⁻¹Aᵀ</p>
+      <p class="ml" style="font-size:10pt">(cuando A tiene rango completo por columnas)</p>
+    </div>
+    <div>
+      <div class="cap">Por qué es una proyección</div>
+      <svg width="76mm" height="43mm" viewBox="0 0 280 158">
+        <defs><marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#1a3a8f"/></marker></defs>
+        <polygon points="24,118 250,118 220,74 54,74" fill="#c8f0d8" fill-opacity=".55" stroke="#1f8a5f" stroke-width="1.4"/>
+        <text x="60" y="132" font-size="12" fill="#1f8a5f" font-family="Bradley Hand">espacio columna de A</text>
+        <path d="M120,96 L188,24" stroke="#1a3a8f" stroke-width="2.2" marker-end="url(#ar5)"/>
+        <text x="196" y="22" font-size="14" fill="#1a3a8f" font-family="Bradley Hand">b</text>
+        <path d="M120,96 L176,96" stroke="#c2306e" stroke-width="3"/>
+        <text x="140" y="112" font-size="13" fill="#c2306e" font-family="Bradley Hand">Ax̂</text>
+        <path d="M176,96 L188,24" stroke="#d94f4f" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="192" y="66" font-size="12" fill="#d94f4f" font-family="Bradley Hand">b − Ax̂</text>
+        <path d="M166,96 L166,86 L176,86" fill="none" stroke="#8592a3" stroke-width="1.2"/>
+        <text x="150" y="148" font-size="11" fill="#12275e" text-anchor="middle" font-family="Bradley Hand">el residuo es ⊥ al espacio columna</text>
+      </svg>
+    </div>
+  </div>
+
+  <p class="ml">x̂ minimiza <b>‖Ax − b‖²</b>. El residuo b − Ax̂ es ortogonal al espacio columna
+  — que es justo la condición <b>Aᵀ(b − Ax̂) = 0</b>, o sea las ecuaciones normales.</p>
+
+  <div class="warn">
+    <b>⚠ Fragilidad ante outliers.</b> El error va al <b>cuadrado</b>: un punto lejano domina la
+    suma y arrastra el ajuste entero. <b>Esta es la razón exacta de que RANSAC exista</b> → Semana 7.
+  </div>
+
+  <h2 class="sec pink"><span>Sistema homogéneo &nbsp;Ax = 0 &nbsp;con ‖x‖ = 1</span></h2>
+  <p class="ml"><b>Es otro problema.</b> x = 0 siempre es solución y es inútil — de ahí ‖x‖ = 1.</p>
+
+  <div class="two">
+    <div class="warn" style="margin-top:0">
+      <b>Las ecuaciones normales NO sirven</b><br>
+      No hay b al que proyectar. Buscas el <b>espacio nulo</b>, no una proyección.
+    </div>
+    <div class="dashbox" style="margin-top:0">
+      <span class="tt">Solución</span><br>
+      El <b>vector singular derecho</b> asociado al <b>menor valor singular</b> de A.
+      Es el x unitario que minimiza ‖Ax‖. &nbsp;→ <b>Semana 2, día 4</b>
+    </div>
+  </div>
+
+  <table class="indent">
+    <colgroup><col style="width:30%"><col style="width:26%"><col style="width:44%"></colgroup>
+    <tr><th>Problema</th><th>Forma</th><th>Solución</th></tr>
+    <tr><td>Sobredeterminado</td><td>Ax ≈ b</td><td>Ecuaciones normales / pseudoinversa</td></tr>
+    <tr><td><b>Homogéneo</b></td><td>Ax = 0, ‖x‖=1</td><td><b>Último vector singular derecho (SVD)</b></td></tr>
+  </table>
+
+  <div class="tipbox">
+    ⭐ <b>Este es EL puente.</b> La DLT de la homografía (S7) es exactamente un Ax = 0.
+    Si el día 5 de esta semana y el día 4 de la semana 2 no encajan, <b>la semana 7 no ocurre</b>.
+  </div>
+</section>
+
+<!-- ============ P6 · Recall ============ -->
+<section class="sheet">
+  <div class="rules"><b style="top:26mm"></b><b style="top:32.2mm"></b><b style="top:38.4mm"></b><b style="top:44.6mm"></b><b style="top:50.8mm"></b><b style="top:57mm"></b><b style="top:63.2mm"></b><b style="top:69.4mm"></b><b style="top:75.6mm"></b><b style="top:81.8mm"></b><b style="top:88mm"></b><b style="top:94.2mm"></b><b style="top:100.4mm"></b><b style="top:106.6mm"></b><b style="top:112.8mm"></b><b style="top:119mm"></b><b style="top:125.2mm"></b><b style="top:131.4mm"></b><b style="top:137.6mm"></b><b style="top:143.8mm"></b><b style="top:150mm"></b><b style="top:156.2mm"></b><b style="top:162.4mm"></b><b style="top:168.6mm"></b><b style="top:174.8mm"></b><b style="top:181mm"></b><b style="top:187.2mm"></b><b style="top:193.4mm"></b><b style="top:199.6mm"></b><b style="top:205.8mm"></b><b style="top:212mm"></b><b style="top:218.2mm"></b><b style="top:224.4mm"></b><b style="top:230.6mm"></b><b style="top:236.8mm"></b><b style="top:243mm"></b><b style="top:249.2mm"></b><b style="top:255.4mm"></b><b style="top:261.6mm"></b><b style="top:267.8mm"></b></div>
+  <div class="margin-line"></div>
+  <div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="head"><div>📐 Semana 1 · Álgebra lineal — Cierre</div><div>visual-localization</div></div>
+  <h1 class="title"><span class="num">✓</span> Recall y errores caros</h1>
+  <svg class="squiggle" width="84mm" height="2.4mm" viewBox="0 0 200 7"><path d="M0,5 Q5,0 10,5 T20,5 T30,5 T40,5 T50,5 T60,5 T70,5 T80,5 T90,5 T100,5 T110,5 T120,5 T130,5 T140,5 T150,5 T160,5 T170,5 T180,5 T190,5 T200,5" fill="none" stroke="#1f8a5f" stroke-width="1.6"/></svg>
+
+  <h2 class="sec pink"><span>Viernes — en voz alta, en inglés, sin notas</span></h2>
+  <div class="rc indent">
+    <p>Why does a matrix <i>be</i> a linear transformation rather than just represent one?</p>
+    <p>What does the determinant measure, and what does det = 0 imply?</p>
+    <p>What is the null space and what does rank deficiency mean geometrically?</p>
+    <p>State the rank-nullity theorem and explain what it actually says.</p>
+    <p>What is an orthogonal projection and how do you compute it?</p>
+    <p>Why is the least-squares solution a projection, and why doesn't that work for <b>Ax = 0</b>?</p>
+  </div>
+
+  <div class="cloud">El recall no es recortable. Es lo que convierte estudio en entrevista aprobada.</div>
+
+  <h2 class="sec"><span>Errores caros</span></h2>
+  <table class="indent">
+    <colgroup><col style="width:44%"><col style="width:56%"></colgroup>
+    <tr><th>El error</th><th>Lo correcto</th></tr>
+    <tr><td>“La traslación no es lineal porque es rara”</td><td>Porque mueve el origen: T(0) = 0 es obligatorio. Es <b>afín</b></td></tr>
+    <tr><td>“det = 0 ⟹ matriz pequeña”</td><td><b>Colapso dimensional.</b> Información destruida</td></tr>
+    <tr><td>Aplicar ecuaciones normales a Ax = 0</td><td>Da x = 0. Problema distinto ⟹ herramienta distinta (SVD)</td></tr>
+    <tr><td>Rango-nulidad cuenta filas</td><td>Cuenta <b>columnas</b> (n)</td></tr>
+    <tr><td>Comparar descriptores binarios con L2</td><td>Funciona, pero tira la ventaja de coste de ORB</td></tr>
+  </table>
+
+  <h2 class="sec green"><span>Hacia dónde apunta cada día</span></h2>
+  <svg width="168mm" height="40mm" viewBox="0 0 600 144">
+    <defs><marker id="ar6" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" fill="#7b3fa0"/></marker></defs>
+    <g font-family="Bradley Hand">
+      <rect x="6" y="12" width="118" height="34" rx="4" fill="#e6efff" stroke="#1a3a8f" stroke-width="1.3"/>
+      <text x="65" y="27" font-size="12" fill="#1a3a8f" text-anchor="middle">D3 · espacio nulo</text>
+      <text x="65" y="40" font-size="11" fill="#1a3a8f" text-anchor="middle">D5 · Ax = 0</text>
+
+      <path d="M128,44 L188,66" stroke="#7b3fa0" stroke-width="1.6" fill="none" marker-end="url(#ar6)"/>
+
+      <rect x="192" y="50" width="130" height="34" rx="4" fill="#f3e8fb" stroke="#7b3fa0" stroke-width="1.3"/>
+      <text x="257" y="65" font-size="12" fill="#7b3fa0" text-anchor="middle">S2 · SVD</text>
+      <text x="257" y="78" font-size="11" fill="#7b3fa0" text-anchor="middle">último vector singular</text>
+
+      <path d="M326,68 L386,68" stroke="#7b3fa0" stroke-width="1.6" fill="none" marker-end="url(#ar6)"/>
+
+      <rect x="390" y="50" width="140" height="34" rx="4" fill="#c8f0d8" stroke="#1f8a5f" stroke-width="1.3"/>
+      <text x="460" y="65" font-size="12" fill="#1f8a5f" text-anchor="middle">S7 · DLT homografía</text>
+      <text x="460" y="78" font-size="11" fill="#1f8a5f" text-anchor="middle">el diferencial del perfil</text>
+
+      <rect x="6" y="96" width="118" height="34" rx="4" fill="#e6efff" stroke="#1a3a8f" stroke-width="1.3"/>
+      <text x="65" y="111" font-size="12" fill="#1a3a8f" text-anchor="middle">D4 · normas</text>
+      <text x="65" y="124" font-size="11" fill="#1a3a8f" text-anchor="middle">L2 / Hamming</text>
+      <path d="M128,113 L386,100" stroke="#7b3fa0" stroke-width="1.6" fill="none" marker-end="url(#ar6)" stroke-dasharray="5 3"/>
+      <rect x="390" y="96" width="140" height="34" rx="4" fill="#c8f0d8" stroke="#1f8a5f" stroke-width="1.3"/>
+      <text x="460" y="111" font-size="12" fill="#1f8a5f" text-anchor="middle">S7 · SIFT vs ORB</text>
+      <text x="460" y="124" font-size="11" fill="#1f8a5f" text-anchor="middle">matching en embarcado</text>
+    </g>
+  </svg>
+
+  <div class="tipbox">
+    ⭐ <b>Checkpoint:</b> si las 6 preguntas no salen fluidas el viernes, la semana no está
+    cerrada — se arrastra al sábado. La semana 2 (SVD) depende entera de los días 3 y 5.
+  </div>
+</section>
+
+</body>
+</html>
