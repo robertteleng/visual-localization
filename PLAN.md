@@ -19,7 +19,7 @@ Content keeps its own label and carries no calendar:
 | `M` | M1–M12 | [`perception-track/`](perception-track/) |
 | `S` | S1–S10 | `syllabus.md` |
 
-Read it as: **on D14 I do C14 and M2.**
+Read it as: **on D14 I do the C++ chapter of the day and M2.**
 
 > **S is a block, not a week.** `syllabus.md` and the older notes call
 > these "semana 1…10"; they mean S1…S10. S7 is a *content block* that
@@ -129,10 +129,10 @@ reason to reorder.
 |---|---|---|
 | D07 | Cap 8 · control flow | M12 · EO/IR, NUC, AGC, `λ̇` |
 | D08 | Cap 5 · const, string | S1 · Saturday close-out, the 6 questions |
-| D09 | C09 · Leaks, use-after-free | M1 · Gaussian, product of two |
-| D10 | C10 · Arrays vs `vector` | M1 · Kalman form, `K` |
-| D11 | C11 · RAII | M1 · Prediction, process noise |
-| D12 | C12 · `unique_ptr` | M1 · Exercises |
+| D09 | Cap 12 · references and pointers | M1 · Gaussian, product of two |
+| D10 | Cap 12 · pointers, nullptr | M1 · Kalman form, `K` |
+| D11 | Cap 16, 17 · vector, C arrays | M1 · Prediction, process noise |
+| D12 | Cap 17.7–17.9 · decay, pointer arithmetic | M1 · Exercises |
 
 **W02 done when:** I derive the Kalman filter from Bayes without a single
 matrix, and the sanitizer finds no leaks.
@@ -141,11 +141,11 @@ matrix, and the sanitizer finds no leaks.
 
 | Day | C++ | Paper |
 |---|---|---|
-| D13 | C13 · `shared_ptr` | M2 · Covariance, off-diagonal |
-| D14 | C14 · Copy vs move | M2 · The five equations |
-| D15 | C15 · `std::move` | M2 · Constant velocity |
-| D16 | **Exit test · read `EkfFusion.cpp`** | M2 · Observability |
-| D17 | Artifact · KF in Eigen | M4 · RANSAC |
+| D13 | Cap 20.2 · the stack and the heap | M2 · Covariance, off-diagonal |
+| D14 | Cap 19 · new, delete | M2 · The five equations |
+| D15 | Cap 14, 15 · classes, destructors, RAII | M2 · Constant velocity |
+| D16 | Cap 22 · unique_ptr, shared_ptr, std::move | M2 · Observability |
+| D17 | **Exit test · read `EkfFusion.cpp`** | M4 · RANSAC |
 | D18 | Artifact · Joseph form | M4 · Iterations, threshold |
 
 **W03 done when:** C++ phase 1 exit test passed, and the five equations on
