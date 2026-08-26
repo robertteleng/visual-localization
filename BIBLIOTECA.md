@@ -4,11 +4,36 @@ Todo el material, ya encontrado y decidido. **Solo se abre lo de "ahora".**
 
 ---
 
-## Ahora · las diez primeras sesiones
+## Seis semanas · a 8 h/día, 6 días
 
-**Solo C++. Nada más.** No son diez días: son **diez sesiones
-terminadas**. Si completo ocho sin rediseñar el sistema, entran las
-matemáticas dos veces por semana, media hora.
+Unas 290 h disponibles. Dentro caben, con margen: lecciones 0-8 con
+prácticas (~110 h) · matemáticas completas (~30 h) · los tres entregables
+de `aria-core` (~60 h) · recall, apuntes y candidaturas (~30 h).
+
+| Semana | Qué |
+|---|---|
+| **1** | **Diez sesiones de C++, solo eso.** Lecciones 0-3. La puerta cae el día 6 |
+| 2-3 | Lecciones 4-8 hasta **gestión de memoria**. Prácticas 2, 3, 6 y 8. Matemáticas en paralelo, 2 h/día |
+| 4 | `aria-core`: **mapa de arquitectura** y **mapa de propiedad y vidas útiles** |
+| 5-6 | `aria-core`: **veinte funciones de la ruta crítica**. Consolidación y recall |
+
+> **Puerta · día 6.** ¿Ocho de diez sesiones terminadas sin rediseñar el
+> sistema? Una sola pregunta, y no es si aprendí mucho: es si el día
+> ocurrió. Si la respuesta es no, el problema no es el plan.
+
+### El día
+
+| | | |
+|---|---|---|
+| 3 h | **C++** | Innegociable. Alta intensidad |
+| 2 h | Matemáticas | Desde la semana 2 |
+| 1,5 h | `aria-core` | Baja intensidad. El mapa se puede empezar sin saber C++ |
+| 1 h | Recall | En voz alta, en inglés, sin notas |
+| 0,5 h | Candidaturas | No se pausan por el curso |
+
+**Compromiso pequeño, resto opcional.** Las 3 h de C++ son el día; si algo
+se tuerce, se hacen esas y el día cuenta. Domingo libre, y no es
+negociable: seis semanas a ocho horas sin descanso se rompen en la tres.
 
 ### [Modern C++ for CV, Bonn 2020](https://www.ipb.uni-bonn.de/teaching/cpp-2020/lectures/)
 
