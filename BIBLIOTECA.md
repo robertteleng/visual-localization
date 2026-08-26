@@ -14,8 +14,53 @@ de `aria-core` (~60 h) · recall, apuntes y candidaturas (~30 h).
 |---|---|
 | **1** | **Diez sesiones de C++, solo eso.** Lecciones 0-3. La puerta cae el día 6 |
 | 2-3 | Lecciones 4-8 hasta **gestión de memoria**. Prácticas 2, 3, 6 y 8. Matemáticas en paralelo, 2 h/día |
-| 4 | Portar de `aria-guard`: **el estimador de riesgo**. Lógica pura, sin `cv::Mat` ni CUDA |
-| 5-6 | Siguientes piezas: bearing y aproximación. Consolidación y recall |
+| 4-5 | **Capstone 1 · tracker de Kalman en C++**, escrito a mano |
+| 6 | Consolidación, recall y candidaturas |
+
+Y más adelante, cuando esté el bloque de geometría: **Capstone 2**.
+
+---
+
+## Los dos capstones
+
+Pequeños, míos de arriba abajo, y cada uno cierra un hueco. **Demuestran
+el hueco cerrado en vez de decir que lo cerré.**
+
+### 1 · Tracker de Kalman en C++ · tras la lección 8
+
+Modelo de velocidad constante, escrito a mano. Sin librerías de filtrado,
+sin IA. Trayectoria sintética con ruido, filtrada, y comparada contra una
+implementación mía en numpy que tiene que dar lo mismo. Con tests y CMake.
+
+~250 líneas. Una semana.
+
+**Hecho cuando:**
+
+- [ ] Explico en voz alta qué son `x`, `P`, `F`, `H`, `Q` y `R`
+- [ ] Sé por qué la ganancia sale lo que sale
+- [ ] Sé qué pasa si subo `Q`, y por qué
+- [ ] C++ y numpy coinciden
+- [ ] El sanitizer no encuentra nada
+
+Cierra C++ y la base de estimación de golpe. Es lo que preguntan en una
+entrevista de percepción.
+
+### 2 · Odometría visual monocular · tras el bloque de geometría
+
+Features → matching → RANSAC → matriz esencial → recuperar pose →
+acumular → dibujar la trayectoria. **Sin cierre de bucle, sin bundle
+adjustment, sin IMU.** Solo VO.
+
+En Python primero. ~300 líneas.
+
+**Hecho cuando:**
+
+- [ ] La trayectoria estimada se parece a la real en una secuencia de prueba
+- [ ] Sé explicar por qué deriva
+- [ ] Sé explicar por qué la escala es ambigua, y qué la resolvería
+
+**Y esto es el primer agujero real de `aria-nav`.** No es un ejercicio: es
+la primera pieza de la capa 2.
 
 ### La puerta para empezar a portar
 
