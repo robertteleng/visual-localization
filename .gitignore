@@ -24,3 +24,9 @@ PRIVATE/
 *.dSYM/
 main
 main_sin
+
+# --- Material de terceros: se rebaja con descargar.sh ---
+cpp-bonn/slides/
+cpp-bonn/homeworks/
+cpp-bonn/ejemplos/
+basics-block/ejercicios/
