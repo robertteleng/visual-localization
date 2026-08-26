@@ -4,17 +4,39 @@ Todo el material, ya encontrado y decidido. **Solo se abre lo de "ahora".**
 
 ---
 
-## Ahora · desde mañana
+## Ahora · las diez primeras sesiones
 
-### C++ · [Modern C++ for CV, Bonn 2020](https://www.ipb.uni-bonn.de/teaching/cpp-2020/lectures/)
+**Solo C++. Nada más.** No son diez días: son **diez sesiones
+terminadas**. Si completo ocho sin rediseñar el sistema, entran las
+matemáticas dos veces por semana, media hora.
 
-11 clases con vídeo y transparencias, 9 ejercicios, proyecto final de
-visión. La única edición grabada completa.
+### [Modern C++ for CV, Bonn 2020](https://www.ipb.uni-bonn.de/teaching/cpp-2020/lectures/)
+
+**La meta no es el curso entero: es la pasada núcleo.** Lecciones 0 a 8 —
+hasta gestión de memoria— y las prácticas 2, 3, 6 y 8. El proyecto de Bag
+of Visual Words y el resto se deciden después, no ahora.
+
+Comprometerse hoy con las 180 horas del semestre es el plan de 72 días
+con otra cara.
 
 Empieza en la [lección 0](https://www.youtube.com/watch?v=2xlk4bSPG38).
 Material en `cpp-bonn/` — `./descargar.sh`.
 
-### Matemáticas · en paralelo, ligero
+### La sesión, y esto es lo que la hace sostenible
+
+**No reconstruyas todos los ejemplos de una clase.** Uno solo, mínimo,
+escrito desde cero, que pruebe el concepto.
+
+**Cinco líneas de registro después de compilar.** No una página. La página
+obligatoria es la puerta de atrás por la que vuelve la evasión — las
+chuletas de agosto ya lo demostraron.
+
+**Romper a propósito y sanitizers a fondo: solo en punteros, vidas útiles,
+copia y movimiento.** En el resto, ralentiza sin enseñar.
+
+**Día mínimo:** diez minutos de C++ cuentan como sesión hecha.
+
+### Matemáticas · cuando toque, no todavía
 
 Tres piezas y ya está el carril entero. **Menos de cinco horas.**
 
@@ -35,6 +57,15 @@ linealización siga siendo válida.
 `Ax=b`, resolver `Ax=0` con SVD, Gauss-Newton con jacobianos, matrices
 antisimétricas y la derivada de una matriz de rotación. Es S2 y S3 de tu
 plan viejo, sin lo que no vas a usar.
+
+**Pero esas cinco horas son el mapa, no el entrenamiento.** Dan intuición,
+no fluidez operativa. La fluidez son entre 15 y 25 horas de problemas
+resueltos a mano, y se hacen **cuando el tema aparece**, no antes.
+
+Dónde se va a notar si no las haces: al justificar `P`, `Q`, `R`, la
+innovación y la ganancia en Kalman · al construir el jacobiano del EKF ·
+al explicar residuos y por qué se fija una pose en un pose graph · en DLT,
+matriz esencial y triangulación, donde todo se reduce a una SVD.
 
 ---
 
@@ -123,18 +154,28 @@ clases y no caben.
 
 ---
 
-## El método, que es lo único nuestro
+## El método
 
 **Ves. Cierras el vídeo. Escribes de memoria. Compruebas.**
 
 En C++: predices qué hace, compilas, y el sanitizer te refuta.
 En matemáticas: derivas en papel, y numpy te refuta.
 
-Apuntes propios, una página por clase, cuatro huecos siempre iguales:
-definición con mis palabras · un ejemplo que me invento yo · el dibujo ·
-dónde falla.
+**La IA no escribe mi primer intento.** Después sí puede: revisar lo que
+escribí, darme una pista, o hacerme de entrevistador. La prohibición
+absoluta me deja bloqueado horas y no protege de nada.
 
-Si te sale más de una página, estás copiando.
+## La meta con aria-core
+
+No es "defender 5.593 líneas una por una". Eso no lo pide nadie y no
+cabe. Son tres entregables:
+
+1. **Mapa de arquitectura** — qué módulos hay y cómo fluyen los datos.
+2. **Mapa de propiedad y vida útil** — quién posee cada recurso, cuánto
+   vive, quién lo libera.
+3. **Veinte funciones de la ruta crítica**, explicadas a fondo.
+
+Eso sí es defendible en una entrevista, y es alcanzable.
 
 ---
 

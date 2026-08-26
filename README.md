@@ -38,8 +38,8 @@ En C++ predigo qué va a pasar y el sanitizer me refuta. En matemáticas
 derivo en papel y numpy me refuta. Lo que no me sale al escribirlo de
 memoria es lo que no había entendido.
 
-Apuntes propios, una página por clase: definición con mis palabras, un
-ejemplo que me invento yo, el dibujo, y dónde falla.
+Cinco líneas de registro después de compilar. No una página: la página
+obligatoria es por donde vuelve la evasión.
 
 ## Empezar el día
 
