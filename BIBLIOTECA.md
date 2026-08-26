@@ -102,9 +102,34 @@ que haya que "terminar".
 |---|---|---|
 | 3 h | **C++** | Innegociable. Alta intensidad |
 | 2 h | Matemáticas | Desde la semana 2 |
-| 1,5 h | `aria-core` | Baja intensidad. El mapa se puede empezar sin saber C++ |
+| 0,5 h | Mapa de `aria-core` | Al final del bloque de C++ |
 | 1 h | Recall | En voz alta, en inglés, sin notas |
 | 0,5 h | Candidaturas | No se pausan por el curso |
+
+### El mapa de `aria-core` · media hora al día
+
+**No reescribo nada. Dibujo.** Diagramas de bloques a mano o en mermaid,
+que no necesitan saber C++ — solo seguir ficheros, `#include`, llamadas y
+firmas.
+
+**La pregunta que responde el mapa:** por dónde entra un frame, qué lo
+toca y en qué orden, y qué sale por el otro lado. Si no puedo trazar ese
+camino entero, ahí está el hueco.
+
+**Dibujo primero, verifico después.** Miro nombres de ficheros y carpetas,
+apuesto por cómo está organizado, y luego abro el código. Lo que me
+sorprenda es lo que he aprendido. Igual que con el `v[7]`.
+
+**Crece con el curso:** semana 1, ficheros y flujo · lección 6, qué clases
+hay · lección 8, quién reserva y quién libera. Ahí ya tengo el segundo
+mapa, el de propiedad y vidas útiles.
+
+**Si un día se come el bloque de C++, se queda sin hacer.** El curso es el
+trabajo; esto es el complemento.
+
+> Ojo con la palabra "recordar": `aria-core` no lo escribí yo, así que no
+> hay nada que recordar. Leerlo dará sensación de entenderlo, y esa
+> sensación es la trampa.
 
 **Compromiso pequeño, resto opcional.** Las 3 h de C++ son el día; si algo
 se tuerce, se hacen esas y el día cuenta. Domingo libre, y no es
