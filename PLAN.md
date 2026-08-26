@@ -15,7 +15,7 @@ Content keeps its own label and carries no calendar:
 
 | Label | Range | Lives in |
 |---|---|---|
-| `C` | C01–C15 | [`cpp-track/`](cpp-track/) |
+| `Cap` | learncpp | [`cpp-track/`](cpp-track/) |
 | `M` | M1–M12 | [`perception-track/`](perception-track/) |
 | `S` | S1–S10 | `syllabus.md` |
 
@@ -83,7 +83,7 @@ After running: **what actually happened, and if I was wrong, why.**
 
 The refutation is what teaches. Without a written prediction there is
 nothing to refute — only a number on screen, forgotten by tomorrow. That
-is exactly how C01 was lost the first time: 21 lines of code, no notes,
+is exactly how the first attempt was lost: 21 lines of code, no notes,
 the sanitizer never run.
 
 Every C++ day commits a `notes.md` with those four things. **On C++ days
@@ -101,12 +101,12 @@ questioning, and C++ that is mine.
 
 | Day | C++ | Paper |
 |---|---|---|
-| D01 | C01 · Compilation, sanitizers | S1.1 · Vectors, span, basis, the matrix as a transformation |
-| D02 | C02 · Types and sizes | S1.2 · Matrix product, inverse, determinant |
-| D03 | C03 · Linker, headers | S1.3 · Four subspaces, rank, null space |
-| D04 | C04 · CMake | S1.4 · Orthogonality, projection, norms |
-| D05 | C05 · `const` and references | S1.5 · Least squares, pseudoinverse, `Ax = 0` |
-| D06 | C06 · The stack | M11 · Tracking, association, Hungarian |
+| D01 | Cap 0.11, 1.6 · warnings, undefined behavior | S1.1 · Vectors, span, basis, the matrix as a transformation |
+| D02 | Cap 0, 1 · basics | S1.2 · Matrix product, inverse, determinant |
+| D03 | Cap 2 · functions, files, the linker | S1.3 · Four subspaces, rank, null space |
+| D04 | Cap 4 · fundamental types, sizeof | S1.4 · Orthogonality, projection, norms |
+| D05 | Cap 4 · signed, unsigned, overflow | S1.5 · Least squares, pseudoinverse, `Ax = 0` |
+| D06 | Cap 7 · scope, duration | M11 · Tracking, association, Hungarian |
 
 **W01 done when:** I can say why least squares is a projection and why
 `Ax = 0` is a different problem, and I compile and link two files by hand.
@@ -127,8 +127,8 @@ reason to reorder.
 
 | Day | C++ | Paper |
 |---|---|---|
-| D07 | C07 · Pointers | M12 · EO/IR, NUC, AGC, `λ̇` |
-| D08 | C08 · The heap | S1 · Saturday close-out, the 6 questions |
+| D07 | Cap 8 · control flow | M12 · EO/IR, NUC, AGC, `λ̇` |
+| D08 | Cap 5 · const, string | S1 · Saturday close-out, the 6 questions |
 | D09 | C09 · Leaks, use-after-free | M1 · Gaussian, product of two |
 | D10 | C10 · Arrays vs `vector` | M1 · Kalman form, `K` |
 | D11 | C11 · RAII | M1 · Prediction, process noise |

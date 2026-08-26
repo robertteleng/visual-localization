@@ -50,7 +50,7 @@ S6 and S7 share W07. When in doubt, `PLAN.md` wins.
 
 | Track | What it is |
 |---|---|
-| [`cpp-track/`](cpp-track/) | The structural blocker. the learncpp path |
+| [`cpp-track/`](cpp-track/) | The structural blocker. The learncpp path, plus the sanitizer method on top |
 | [`perception-track/`](perception-track/) | M1–M12. Estimation, fusion and tracking |
 | [`context-track/`](context-track/) | The classical pipeline as a black box, and how it fails |
 
