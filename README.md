@@ -59,14 +59,20 @@ understand it.**
 
 ## Layout
 
-```
-PLAN.md           when   the calendar, D01–D72
-syllabus.md       what   maths
-cpp-track/        what   C01–C15
-perception-track/ what   M1–M12
-context-track/    what   exposure to the black box
-DNN/              my work: paper photos, notes, code
-```
+Four files get opened. Everything else is background.
+
+| Open | When |
+|---|---|
+| `PLAN.md` | Every morning. What today is |
+| `cpp-track/APRENDER.md` | Block 1. The C++ topic for today |
+| `cpp-track/CONSULTAR.md` | While coding. Syntax and flags, 10 seconds |
+| `syllabus.md` | Block 3. The maths for today |
+
+Work goes in `DNN/` — `cpp/` and `maths/`, paper photos, notes, code.
+
+Background, not opened day to day: `perception-track/` and
+`context-track/` hold content for later weeks; `archive/` is pre-restart
+history.
 
 ## Setup
 
