@@ -22,16 +22,22 @@ for f in *.mp4 *.mkv *.webm *.m4v; do
     [ -e "$f" ] || continue
     case "$f" in [0-9][0-9]_*|[0-9][0-9]t_*) echo "  ya numerado · $f"; continue;; esac
 
-    num=$(echo "$f" | grep -oiE 'lecture[ _-]*([0-9]+)' | grep -oE '[0-9]+' | head -1)
+    lec=$(echo "$f" | grep -oiE 'lecture[ _-]*([0-9]+)' | grep -oE '[0-9]+' | head -1)
+    tut=$(echo "$f" | grep -oiE 'tutorial[ _-]*([0-9]+)' | grep -oE '[0-9]+' | head -1)
     pre=""
 
-    if [ -n "$num" ]; then
-        pre=$(printf "%02d" "$num")
-        echo "$f" | grep -qi 'tutorial' && pre="${pre}t"
-    elif echo "$f" | grep -qi 'welcome'; then
-        pre="00"
-    elif echo "$f" | grep -qi 'tutorial'; then
-        pre="99t"
+    if echo "$f" | grep -qi 'welcome'; then
+        pre="000"                                   # va antes que todo
+    elif [ -n "$lec" ]; then
+        pre=$(printf "%02d" "$lec")
+    elif [ -n "$tut" ]; then
+        pre="$(printf "%02d" "$tut")t"              # tutorial detrás de su lección
+    elif echo "$f" | grep -qi '5 minutes'; then
+        pre="10a"                                   # los cortos, detrás del largo
+    elif echo "$f" | grep -qi 'bag of visual words'; then
+        pre="10"
+    elif echo "$f" | grep -qiE 'you made it|thank you'; then
+        pre="11"
     fi
 
     if [ -z "$pre" ]; then
