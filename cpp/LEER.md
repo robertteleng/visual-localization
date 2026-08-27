@@ -3,8 +3,21 @@
 Vizzo, Bogoslavskyi y Stachniss.
 [Web del curso](https://www.ipb.uni-bonn.de/teaching/cpp-2020/lectures/)
 
-Ejecuta `./descargar.sh` para bajar transparencias, ejercicios y ejemplos
-a `slides/`, `homeworks/` y `ejemplos/`. Están en `.gitignore`.
+## La estructura del curso
+
+**Parte I · herramientas** — lecciones 0 y 1
+**Parte II · el lenguaje** — lecciones 2 a 5
+**Parte III · C++ moderno** — lecciones 6 a 9
+**Parte IV · proyecto final** — lección 10
+
+**El ejercicio N va con la lección N.** Siempre.
+
+**Mi meta es la lección 8**, Memory Management, con las prácticas 2, 3, 6
+y 8. Las lecciones 9 y 10 se deciden después.
+
+> La tabla de las transparencias dice "Containers" en la 4 y "STL" en la
+> 5. Los vídeos grabados dicen "STL" en la 4 y "I/O y clases" en la 5.
+> **Manda el vídeo** — la tabla era el plan.
 
 ## Clases
 
