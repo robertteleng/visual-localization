@@ -145,7 +145,7 @@ Comprometerse hoy con las 180 horas del semestre es el plan de 72 días
 con otra cara.
 
 Empieza en la [lección 0](https://www.youtube.com/watch?v=2xlk4bSPG38).
-Material en `cpp-bonn/` — `./descargar.sh`.
+Material en `cpp/` — `./descargar.sh`.
 
 ### La sesión, y esto es lo que la hace sostenible
 
@@ -208,18 +208,18 @@ mismo laboratorio que el curso de C++.
 
 **1 · [Basics Block](https://www.ipb.uni-bonn.de/online-training-robotics/)** — 7 vídeos.
 Probabilidad, rotaciones y SO(3), coordenadas homogéneas, mínimos
-cuadrados. Detalle en `basics-block/`.
+cuadrados. Detalle en `percepcio./percepcion/basics-block/`.
 
 **2 · [Mobile Robotics Block](https://www.youtube.com/watch?v=aGNPtwQyI-4)** —
 Bayes filter, modelos de movimiento y observación, **Kalman y EKF**,
 filtros de partículas, **ICP**, **RANSAC**, **SLAM**, graph-based SLAM,
-factor graphs. Transparencias en `slam/` (zip de MSR2).
+factor graphs. Transparencias en `percepcio./percepcion/slam/` (zip de MSR2).
 
 **3 · [Photogrammetric CV Block](https://www.youtube.com/watch?v=X7AghhqMUm8)** —
 cámara, intrínsecos y extrínsecos, **DLT**, calibración, **P3P**, matriz
 fundamental y esencial, epipolar, **8 puntos**, **triangulación**,
 **bundle adjustment**. Transparencias y mapa vídeo↔PDF en
-`photogrammetry/`.
+`percepcio./percepcion/photogrammetry/`.
 
 Requisito para los tres: el carril de matemáticas de arriba.
 
@@ -245,10 +245,10 @@ Kalman sí tienen PDF, en `pho2-13` y `pho2-14`.
 ## Los cuatro scripts
 
 ```
-./cpp-bonn/descargar.sh        11 clases + 9 ejercicios + código
-./basics-block/descargar.sh    ejercicios de todos los cursos
-./photogrammetry/descargar.sh  40 PDFs de geometría
-./slam/descargar.sh            zip completo de SLAM
+./cpp/descargar.sh        11 clases + 9 ejercicios + código
+./percepcion/basics-block/descargar.sh    ejercicios de todos los cursos
+./percepcion/photogrammetry/descargar.sh  40 PDFs de geometría
+./percepcion/slam/descargar.sh            zip completo de SLAM
 ```
 
 Lo descargado va a `.gitignore`: es material de Bonn.
