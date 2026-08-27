@@ -38,3 +38,7 @@ cpp/videos/
 cpp/lecciones/*/main
 cpp/lecciones/*/main_*
 cpp/lecciones/*/build/
+
+# material de las practicas: se descomprime de cpp/homeworks/*.zip
+cpp/lecciones/*/task_*/
+cpp/lecciones/*/tests/
