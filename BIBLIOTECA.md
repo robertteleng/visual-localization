@@ -187,6 +187,13 @@ plan viejo, sin lo que no vas a usar.
 no fluidez operativa. La fluidez son entre 15 y 25 horas de problemas
 resueltos a mano, y se hacen **cuando el tema aparece**, no antes.
 
+**Cantera de ejercicios: [Michigan Robotics](https://github.com/michiganrobotics)**
+— [rob101](https://github.com/michiganrobotics/rob101) (álgebra lineal
+computacional, 1,1k ⭐, en Julia) y
+[rob501](https://github.com/michiganrobotics/rob501) (matemáticas para
+robótica, 2,5k ⭐, mínimos cuadrados y estimación). Los dos con libro de
+texto. Detalle en `mates/README.md`.
+
 Dónde se va a notar si no las haces: al justificar `P`, `Q`, `R`, la
 innovación y la ganancia en Kalman · al construir el jacobiano del EKF ·
 al explicar residuos y por qué se fija una pose en un pose graph · en DLT,

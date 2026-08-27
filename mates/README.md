@@ -27,6 +27,27 @@ que hay que mirar.
 [`FORMULAS.md`](FORMULAS.md) es para consultar mientras resuelves. No se
 estudia.
 
+## Fuente extra de ejercicios · Michigan Robotics
+
+Cuando quiera más problemas de los que yo pongo, o profundidad en algo
+concreto. **No es un cuarto curso — es una cantera de ejercicios.**
+
+**[rob101 · Computational Linear Algebra](https://github.com/michiganrobotics/rob101)**
+1,1k ⭐ · notebooks de Jupyter · [libro de texto](https://github.com/michiganrobotics/ROB-101-Textbook-Computational-Linear-Algebra)
+Álgebra lineal enseñada **para robótica**, no en abstracto. Ojo: usa
+**Julia**, no Python. Los conceptos valen igual; la sintaxis se traduce.
+
+**[rob501 · Mathematics for Robotics](https://github.com/michiganrobotics/rob501)**
+2,5k ⭐ · [libro de texto](https://github.com/michiganrobotics/ROB-501-Mathematics-for-Robotics-Textbook-linked-to-GitHub-)
+Curso de máster. Mínimos cuadrados, estimación, proyecciones — justo lo
+que 3B1B no cubre. Para los bloques 3 y 4.
+
+**[ROB-201 · Calculus for the Modern Engineer](https://github.com/michiganrobotics/rob201)**
+Si la regla de la cadena o Taylor se atragantan.
+
+Estos repos resuelven el hueco real de este carril: 3B1B da intuición
+pero no trae ni un ejercicio.
+
 ## Lo que escribe cada uno
 
 **Yo:** los problemas y la hoja de fórmulas.
