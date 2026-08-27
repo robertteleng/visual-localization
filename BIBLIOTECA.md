@@ -255,6 +255,24 @@ Lo descargado va a `.gitignore`: es material de Bonn.
 
 ---
 
+## Lo que a Bonn le falta
+
+Cuatro huecos. **Ninguno es ahora — todos van después de la lección 8.**
+
+| | Qué | De dónde | Cuándo |
+|---|---|---|---|
+| 1 | `weak_ptr`, ciclos de `shared_ptr`, custom deleters, `noexcept` | [learncpp cap. 22](https://www.learncpp.com/cpp-tutorial/introduction-to-smart-pointers-move-semantics/) | media tarde, tras la lección 8 |
+| 2 | **Concurrencia** — hilos, mutex, atomics | learncpp o Meyers | tras el capstone 1 |
+| 3 | CUDA y TensorRT desde C++ | documentación de NVIDIA | al tocar `aria-core` |
+| 4 | **ROS2** | documentación oficial | al integrar `aria-scene` |
+
+Los huecos 2 y 4 **aparecen en las ofertas de trabajo**. No son opcionales
+a medio plazo, pero tampoco son el bloqueo de hoy.
+
+Y hay un quinto que no es material: **escribir mucho C++ yo.** Bonn da los
+conceptos y nueve prácticas; la fluidez sale de los capstones y de
+reescribir `aria-core`.
+
 ## Referencia, no curso
 
 [learncpp.com](https://www.learncpp.com/) para buscar — el
