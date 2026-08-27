@@ -33,3 +33,8 @@ basics-block/ejercicios/
 photogrammetry/slides/
 slam/slides/
 cpp-bonn/videos/
+
+# binarios de las lecciones
+leccion-*/main
+leccion-*/main_*
+leccion-*/build/
