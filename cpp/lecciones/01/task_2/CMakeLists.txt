@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.10)
+project(ipb_arithmetic_project)
+set(CMAKE_CXX_STANDARD 17)
+
+include_directories(include)
+
+add_library(ipb_arithmetic src/sum.cpp src/subtract.cpp)
+add_executable(main src/main.cpp)
+target_link_libraries(main ipb_arithmetic)
+
+install(TARGETS ipb_arithmetic DESTINATION lib)
+install(DIRECTORY include/ DESTINATION include)

@@ -42,3 +42,11 @@ cpp/lecciones/*/build/
 # material de las practicas: se descomprime de cpp/homeworks/*.zip
 cpp/lecciones/*/task_*/
 cpp/lecciones/*/tests/
+
+# excepcion: entregas propias dentro de task_*/ (no vienen del zip)
+!cpp/lecciones/*/task_*/
+cpp/lecciones/*/task_*/*
+!cpp/lecciones/*/task_*/CMakeLists.txt
+!cpp/lecciones/*/task_*/*.html
+!cpp/lecciones/*/task_*/build.sh
+!cpp/lecciones/*/task_*/install.sh

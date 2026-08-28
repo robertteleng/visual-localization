@@ -1,0 +1,316 @@
+<title>Build y Link — task_2</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #b34700;
+    --box-bg: #f4f4f4;
+    --box-border: #1a1a1a;
+    --lib-bg: #fde8d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16181c;
+      --fg: #e8e8e8;
+      --muted: #9a9a9a;
+      --accent: #ffb066;
+      --box-bg: #22262c;
+      --box-border: #e8e8e8;
+      --lib-bg: #3a2a1a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16181c;
+    --fg: #e8e8e8;
+    --muted: #9a9a9a;
+    --accent: #ffb066;
+    --box-bg: #22262c;
+    --box-border: #e8e8e8;
+    --lib-bg: #3a2a1a;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    line-height: 1.5;
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.1rem; color: var(--accent); margin-top: 3rem; }
+  p.sub { color: var(--muted); margin-top: 0; }
+  figure { margin: 1.5rem 0; }
+  svg { max-width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
+  .box { fill: var(--box-bg); stroke: var(--box-border); stroke-width: 1.5; }
+  .lib { fill: var(--lib-bg); stroke: var(--accent); stroke-width: 1.5; }
+  text { fill: var(--fg); font-size: 13px; }
+  .label { fill: var(--muted); font-size: 11px; }
+  .accent { fill: var(--accent); }
+  line, path.arrow { stroke: currentColor; stroke-width: 1.5; fill: none; }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 0;
+  }
+  ol.steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0.75rem 0 0.9rem 2.1rem;
+    border-bottom: 1px solid var(--box-border);
+  }
+  ol.steps > li:last-child { border-bottom: none; }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--lib-bg);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  ol.steps pre {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.85rem;
+    background: var(--bg);
+    border: 1px solid var(--box-border);
+    border-radius: 5px;
+    padding: 0.55rem 0.75rem;
+    margin: 0 0 0.5rem;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+  }
+  ol.steps span.why {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+  ol.steps span.why b { color: var(--fg); }
+  ol.steps span.why code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--box-bg);
+    border: 1px solid var(--box-border);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+    font-size: 0.8rem;
+  }
+</style>
+
+<h1>Build &amp; Link — de código fuente a ejecutable</h1>
+<p class="sub">task_2 · ipb_arithmetic</p>
+
+<h2>Diagrama A — el pipeline del compilador (4 fases)</h2>
+<figure>
+  <svg viewBox="0 0 900 260" role="img" aria-label="Un fichero .cpp pasa por cuatro fases en orden: Preprocessor produce un .i, Compiler produce un .s, Assembly produce un .o, y Linker produce el ejecutable. Libraries entra solo en la fase Linker.">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+
+    <!-- source file -->
+    <rect class="box" x="10" y="110" width="90" height="40" rx="4"/>
+    <text x="55" y="134" text-anchor="middle">main.cpp</text>
+
+    <!-- arrow 1 -->
+    <line x1="100" y1="130" x2="150" y2="130" marker-end="url(#arrow)"/>
+
+    <!-- phase 1 -->
+    <rect class="box" x="150" y="110" width="120" height="40" rx="4"/>
+    <text x="210" y="134" text-anchor="middle">1. Preprocessor</text>
+    <text x="210" y="95" text-anchor="middle" class="label">→ main.i</text>
+
+    <line x1="270" y1="130" x2="320" y2="130" marker-end="url(#arrow)"/>
+
+    <!-- phase 2 -->
+    <rect class="box" x="320" y="110" width="110" height="40" rx="4"/>
+    <text x="375" y="134" text-anchor="middle">2. Compiler</text>
+    <text x="375" y="95" text-anchor="middle" class="label">→ main.s</text>
+
+    <line x1="430" y1="130" x2="480" y2="130" marker-end="url(#arrow)"/>
+
+    <!-- phase 3 -->
+    <rect class="box" x="480" y="110" width="110" height="40" rx="4"/>
+    <text x="535" y="134" text-anchor="middle">3. Assembly</text>
+    <text x="535" y="95" text-anchor="middle" class="label">→ main.o</text>
+
+    <line x1="590" y1="130" x2="640" y2="130" marker-end="url(#arrow)"/>
+
+    <!-- phase 4 -->
+    <rect class="lib" x="640" y="110" width="100" height="40" rx="4"/>
+    <text x="690" y="134" text-anchor="middle">4. Linker</text>
+
+    <line x1="740" y1="130" x2="790" y2="130" marker-end="url(#arrow)"/>
+
+    <!-- executable -->
+    <rect class="box" x="790" y="110" width="100" height="40" rx="4"/>
+    <text x="840" y="134" text-anchor="middle">Ejecutable</text>
+
+    <!-- libraries feeding into linker -->
+    <rect class="lib" x="645" y="200" width="90" height="36" rx="4"/>
+    <text x="690" y="222" text-anchor="middle">Libraries</text>
+    <line x1="690" y1="200" x2="690" y2="152" marker-end="url(#arrow)"/>
+    <text x="720" y="185" class="label accent">solo aquí</text>
+
+    <!-- underline marking -c stops here -->
+    <path class="arrow" d="M150,165 L590,165" stroke-dasharray="4 3"/>
+    <text x="370" y="180" text-anchor="middle" class="label">flag -c: para justo aquí, antes del Linker</text>
+  </svg>
+  <figcaption>Fases 1–3 (Preprocessor, Compiler, Assembly) no conocen las librerías; solo la fase 4 (Linker) las necesita, para resolver los símbolos que el .o dejó pendientes.</figcaption>
+</figure>
+
+<h2>Diagrama B — construir ipb_arithmetic a mano (task_2)</h2>
+<figure>
+  <svg viewBox="0 0 820 380" role="img" aria-label="sum.cpp y subtract.cpp se compilan con -c a sum.o y subtract.o, que se archivan con ar rcs en libipb_arithmetic.a. main.cpp se compila aparte a main.o. El linker final combina main.o con la librería para producir el ejecutable.">
+    <defs>
+      <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+
+    <!-- sum.cpp -->
+    <rect class="box" x="10" y="20" width="110" height="38" rx="4"/>
+    <text x="65" y="43" text-anchor="middle">sum.cpp</text>
+    <line x1="120" y1="39" x2="200" y2="39" marker-end="url(#arrow2)"/>
+    <text x="160" y="30" text-anchor="middle" class="label">-c</text>
+    <rect class="box" x="200" y="20" width="90" height="38" rx="4"/>
+    <text x="245" y="43" text-anchor="middle">sum.o</text>
+
+    <!-- subtract.cpp -->
+    <rect class="box" x="10" y="90" width="110" height="38" rx="4"/>
+    <text x="65" y="113" text-anchor="middle">subtract.cpp</text>
+    <line x1="120" y1="109" x2="200" y2="109" marker-end="url(#arrow2)"/>
+    <text x="160" y="100" text-anchor="middle" class="label">-c</text>
+    <rect class="box" x="200" y="90" width="90" height="38" rx="4"/>
+    <text x="245" y="113" text-anchor="middle">subtract.o</text>
+
+    <!-- both converge into .a -->
+    <line x1="290" y1="39" x2="360" y2="80" marker-end="url(#arrow2)"/>
+    <line x1="290" y1="109" x2="360" y2="85" marker-end="url(#arrow2)"/>
+    <text x="330" y="60" text-anchor="middle" class="label">ar rcs</text>
+
+    <rect class="lib" x="360" y="65" width="190" height="46" rx="4"/>
+    <text x="455" y="93" text-anchor="middle">libipb_arithmetic.a</text>
+
+    <!-- main.cpp separate -->
+    <rect class="box" x="10" y="220" width="110" height="38" rx="4"/>
+    <text x="65" y="243" text-anchor="middle">main.cpp</text>
+    <line x1="120" y1="239" x2="200" y2="239" marker-end="url(#arrow2)"/>
+    <text x="160" y="230" text-anchor="middle" class="label">-c -I./include/</text>
+    <rect class="box" x="200" y="220" width="90" height="38" rx="4"/>
+    <text x="245" y="243" text-anchor="middle">main.o</text>
+
+    <!-- linker final -->
+    <line x1="455" y1="111" x2="455" y2="160" marker-end="url(#arrow2)"/>
+    <line x1="290" y1="239" x2="420" y2="180" marker-end="url(#arrow2)"/>
+
+    <rect class="box" x="400" y="160" width="110" height="40" rx="4"/>
+    <text x="455" y="184" text-anchor="middle">Linker</text>
+
+    <line x1="455" y1="200" x2="455" y2="260" marker-end="url(#arrow2)"/>
+    <rect class="box" x="395" y="260" width="120" height="40" rx="4"/>
+    <text x="455" y="284" text-anchor="middle">ejecutable</text>
+    <text x="455" y="315" text-anchor="middle" class="label">results/bin/…</text>
+
+    <text x="65" y="200" class="label accent">nota: main.o NUNCA entra al .a</text>
+  </svg>
+  <figcaption>sum.o y subtract.o se archivan juntos en la librería estática; main.o queda fuera del .a y se une con ella solo en el paso final de link.</figcaption>
+</figure>
+
+<h2>Diagrama C — para qué sirve -I./include/</h2>
+<figure>
+  <svg viewBox="0 0 760 300" role="img" aria-label="sum.cpp contiene la línea include ipb_arithmetic barra sum punto hpp. El compilador necesita encontrar ese fichero físicamente en disco. Sin el flag -I no lo encuentra porque busca solo junto al .cpp, en src. Con el flag -I apuntando a include, sí lo encuentra.">
+    <defs>
+      <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+
+    <!-- sum.cpp box with the include line shown -->
+    <rect class="box" x="20" y="20" width="280" height="70" rx="4"/>
+    <text x="35" y="45" font-family="monospace" font-size="12">src/sum.cpp</text>
+    <text x="35" y="68" font-family="monospace" font-size="11" class="accent">#include "ipb_arithmetic/sum.hpp"</text>
+
+    <line x1="160" y1="90" x2="160" y2="130" marker-end="url(#arrow3)"/>
+    <text x="175" y="115" class="label">el compilador debe</text>
+    <text x="175" y="128" class="label">encontrar este fichero</text>
+
+    <!-- compiler box -->
+    <rect class="box" x="60" y="140" width="200" height="44" rx="4"/>
+    <text x="160" y="167" text-anchor="middle">Compilador</text>
+
+    <!-- two paths: without -I, with -I -->
+    <line x1="60" y1="182" x2="0" y2="220" marker-end="url(#arrow3)"/>
+    <text x="10" y="245" font-family="monospace" font-size="11">src/</text>
+    <text x="10" y="260" class="label">(mismo sitio que .cpp)</text>
+    <text x="-5" y="280" class="label accent">✗ no está aquí</text>
+
+    <line x1="260" y1="182" x2="380" y2="220" marker-end="url(#arrow3)"/>
+    <text x="330" y="205" class="label">-I./include/</text>
+    <rect class="lib" x="340" y="220" width="220" height="60" rx="4"/>
+    <text x="450" y="242" text-anchor="middle" font-family="monospace" font-size="12">include/ipb_arithmetic/</text>
+    <text x="450" y="260" text-anchor="middle" font-family="monospace" font-size="12">sum.hpp</text>
+    <text x="450" y="295" text-anchor="middle" class="label accent">✓ aquí sí está</text>
+  </svg>
+  <figcaption>El compilador busca por defecto solo junto al .cpp (src/); el header vive en include/, así que sin -I no lo encuentra. -I añade esa carpeta a la lista de sitios donde buscar #include con comillas.</figcaption>
+</figure>
+
+<h2>Los dos caminos completos, mismo destino</h2>
+<p class="sub">Camino A: cada comando escrito a mano. Camino B: CMake genera los mismos comandos por debajo. Comprobado con <code>make VERBOSE=1</code>.</p>
+
+<h3>Camino A — a mano</h3>
+<ol class="steps">
+  <li><pre>mkdir build</pre><span class="why">crea una carpeta vacía. Nada más — ni compila ni configura nada.</span></li>
+  <li><pre>g++ -c -I./include/ src/sum.cpp -o build/sum.o</pre><span class="why">compila <b>sum.cpp</b>. <code>-c</code> para antes del linker. <code>-I</code> añade <code>include/</code> a los sitios donde buscar <code>#include</code>.</span></li>
+  <li><pre>g++ -c -I./include/ src/subtract.cpp -o build/subtract.o</pre><span class="why">mismo patrón, para <b>subtract.cpp</b>.</span></li>
+  <li><pre>ar rcs build/libipb_arithmetic.a build/sum.o build/subtract.o</pre><span class="why">empaqueta los dos <code>.o</code> en <b>una sola</b> librería estática.</span></li>
+  <li><pre>g++ -c -I./include/ src/main.cpp -o build/main.o</pre><span class="why">compila <b>main.cpp</b> aparte — este objeto <b>no</b> entra en el <code>.a</code>.</span></li>
+  <li><pre>g++ build/main.o build/libipb_arithmetic.a -o build/main</pre><span class="why">el Linker junta <code>main.o</code> + la librería → ejecutable final.</span></li>
+  <li><pre>cp build/main results/bin/main</pre><span class="why">copia el ejecutable al directorio de entrega.</span></li>
+  <li><pre>cp build/libipb_arithmetic.a results/lib/libipb_arithmetic.a</pre><span class="why">copia la librería al directorio de entrega.</span></li>
+  <li><pre>mkdir -p install/include
+mkdir -p install/lib</pre><span class="why">crea las carpetas destino de instalación.</span></li>
+  <li><pre>cp results/lib/libipb_arithmetic.a install/lib/libipb_arithmetic.a</pre><span class="why">instala el binario de la librería.</span></li>
+  <li><pre>cp -r include/. install/include/</pre><span class="why">instala los headers. El <code>.</code> final copia el <b>contenido</b>, no la carpeta en sí.</span></li>
+</ol>
+
+<h3>Camino B — CMake</h3>
+<ol class="steps">
+  <li><pre>cmake_minimum_required(VERSION 3.10)
+project(ipb_arithmetic_project)
+set(CMAKE_CXX_STANDARD 17)</pre><span class="why">arranque obligatorio: versión mínima, nombre del proyecto, estándar C++ aplicado a todo.</span></li>
+  <li><pre>include_directories(include)</pre><span class="why">tu <code>-I./include/</code>, pero escrito <b>una vez</b> para todo el proyecto en vez de repetido en cada comando.</span></li>
+  <li><pre>add_library(ipb_arithmetic src/sum.cpp src/subtract.cpp)</pre><span class="why">reemplaza los pasos 2+3+4 del Camino A: compilar los dos <code>.cpp</code> y archivarlos con <code>ar</code>.</span></li>
+  <li><pre>add_executable(main src/main.cpp)</pre><span class="why">reemplaza el paso 5: compilar <code>main.cpp</code> aparte.</span></li>
+  <li><pre>target_link_libraries(main ipb_arithmetic)</pre><span class="why">reemplaza el paso 6: el link final entre <code>main.o</code> y la librería.</span></li>
+  <li><pre>install(TARGETS ipb_arithmetic DESTINATION lib)
+install(DIRECTORY include/ DESTINATION include)</pre><span class="why">reemplaza los pasos 9+10+11: qué copiar a <code>install/</code> cuando se pida instalar.</span></li>
+  <li><pre>mkdir build && cd build</pre><span class="why">carpeta de trabajo para que CMake no ensucie el código fuente.</span></li>
+  <li><pre>cmake ..</pre><span class="why"><b>Configure + Generate.</b> Lee el CMakeLists.txt y ESCRIBE un Makefile. No compila nada todavía — comprobado: 0 ficheros <code>.o</code> tras este paso.</span></li>
+  <li><pre>make</pre><span class="why"><b>Build.</b> Ejecuta el Makefile → dispara internamente los mismos <code>g++ -c</code> / <code>ar rcs</code> / <code>g++</code> link del Camino A.</span></li>
+  <li><pre>cmake -DCMAKE_INSTALL_PREFIX=../install ..</pre><span class="why">redirige la instalación a la carpeta local <code>install/</code> — por defecto sería <code>/usr/local</code> (necesita sudo).</span></li>
+  <li><pre>make install</pre><span class="why">ejecuta las reglas <code>install()</code> → mismo resultado que los pasos 9-11 del Camino A.</span></li>
+</ol>
+
+<p class="sub" style="margin-top:1.5rem">Ambos caminos terminan en el mismo sitio: <code>results/bin/main</code>, <code>results/lib/libipb_arithmetic.a</code>, <code>install/</code> con headers + librería. El Camino B no hace nada nuevo — genera el Camino A por ti.</p>
