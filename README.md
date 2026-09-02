@@ -4,6 +4,10 @@ Percepción y visión por computador, desde los fundamentos.
 
 **[`BIBLIOTECA.md`](BIBLIOTECA.md)** — el plan y todo el material.
 
+**[`METODO.md`](METODO.md)** — cómo se aborda cada sprint de aprendizaje:
+procedencia, proceso de 12 pasos, escalera de ayuda de la IA, criterio de
+que algo se ha aprendido de verdad.
+
 ## Estructura
 
 Una carpeta por asignatura. Dentro, **el material y mi trabajo juntos**.

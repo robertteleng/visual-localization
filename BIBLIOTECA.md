@@ -17,7 +17,30 @@ de `aria-core` (~60 h) · recall, apuntes y candidaturas (~30 h).
 | 4-5 | **Capstone 1 · tracker de Kalman en C++**, escrito a mano |
 | 6 | Consolidación, recall y candidaturas |
 
-Y más adelante, cuando esté el bloque de geometría: **Capstone 2**.
+Y más adelante, cuando esté el bloque de geometría: **Capstone 2**. Y
+después: **Capstone 3**.
+
+### Referencia de arquitectura · no es trabajo para ahora
+
+[`percepcion/ADAS_ARQUITECTURA.md`](percepcion/ADAS_ARQUITECTURA.md) sitúa
+sensores, cómputo, middleware, percepción, fusión, planificación, control y
+actuadores dentro de un sistema ADAS completo. Es solo un mapa de consulta y
+no modifica la secuencia del plan.
+
+### Mini-proyecto 0 · parser de IMU · desde que llegue `struct` (lección 2-3)
+
+Para no pasar toda la semana 1 en ejercicios sueltos sin ver hacia dónde
+va nada. Un rato aparte, no dentro de las 3 h innegociables de Bonn.
+
+Leer un CSV real de acelerómetro + giroscopio (formato EuRoC MAV o el que
+se use luego en el Capstone 3), un `struct` por muestra, un bucle que
+integra por trapecios para sacar una velocidad aproximada, e imprimirlo.
+Sin librerías: arrays, `struct`, bucles, funciones — solo lo que ya dan
+las lecciones 0-3.
+
+No es un capstone ni tiene checklist de cierre. Es la primera vez que
+datos reales del proyecto final pasan por las manos, en la primera
+semana.
 
 ---
 
@@ -32,6 +55,20 @@ Modelo de velocidad constante, escrito a mano. Sin librerías de filtrado,
 sin IA. Trayectoria sintética con ruido, filtrada, y comparada contra una
 implementación mía en numpy que tiene que dar lo mismo. Con tests y CMake.
 
+**Idea aparcada · variante aérea (no cambia el plan):** cuando llegue el
+momento de empezar este capstone, decidir si la trayectoria genérica se
+presenta como seguimiento angular de un objetivo aéreo. La simulación
+generaría `timestamp`, azimut y elevación con ruido; incluiría pérdidas
+temporales de medida y algún cambio de dirección. El Kalman estimaría
+posición y velocidad angulares, predeciría durante los *dropouts* y se
+compararía con el *ground truth*.
+
+El contenido que hay que aprender y demostrar seguiría siendo exactamente
+el mismo: modelo de velocidad constante, matrices derivadas a mano,
+implementaciones C++ y numpy equivalentes, CMake y tests. No añadir aquí
+YOLO, vídeo, radar, ROS2, SLAM ni TensorRT. Es una posible temática para el
+Capstone 1, no un capstone nuevo ni una tarea para ahora.
+
 ~250 líneas. Una semana.
 
 **Hecho cuando:**
@@ -45,13 +82,50 @@ implementación mía en numpy que tiene que dar lo mismo. Con tests y CMake.
 Cierra C++ y la base de estimación de golpe. Es lo que preguntan en una
 entrevista de percepción.
 
-### 2 · Odometría visual monocular · tras el bloque de geometría
+### Challenge posterior · percepción y seguimiento aéreo · opcional
+
+**Cuándo:** después de terminar el Capstone 1 y la consolidación de las
+seis semanas. Antes del Capstone 2 solo si Sphere avanza a una fase técnica
+relacionada o si, llegado ese momento, sigue siendo una pieza clara de
+portfolio. Si no se activa, se continúa directamente con geometría y VO.
+
+**Timebox:** 8-10 días con calma, unas 30-40 horas. No forma parte del
+trabajo actual ni altera la secuencia del plan.
+
+La pregunta del challenge sería: ¿puedo construir, medir y explicar un
+pipeline pequeño de percepción que detecte y siga un objetivo aéreo,
+mantenga una estimación estable y sobreviva a pérdidas breves de medida?
+
+Al activarlo se cerrará el enunciado exacto según lo que pida la entrevista.
+Como alcance máximo:
+
+- entrada desde vídeo grabado o una fuente reproducible, nunca depender de
+  una demo irrepetible en directo
+- detector ya entrenado como *baseline*; no abrir otro proyecto grande de
+  etiquetado y entrenamiento
+- seguimiento con el Kalman del Capstone 1 y predicción durante oclusiones
+- estados simples: `SEARCHING`, `ACQUIRING`, `TRACKING` y `LOST`
+- separación entre inferencia, seguimiento y salida, con latencia y
+  frecuencia medidas
+- pruebas de ruido, falsas detecciones, pérdida temporal y cambio de
+  dirección
+- entrega reproducible: código, tests, README de arquitectura, tabla de
+  resultados, vídeo corto y explicación de decisiones y límites
+
+No añadir radar, fusión RGB/IR, control de armas, ROS2, SLAM o despliegue
+Jetson salvo que un proceso real lo exija y haya tiempo y datos. La meta es
+demostrar criterio de ingeniería, no simular un producto C-UAS completo.
+
+### 2 · Odometría visual monocular · en paralelo, directo en C++
 
 Features → matching → RANSAC → matriz esencial → recuperar pose →
 acumular → dibujar la trayectoria. **Sin cierre de bucle, sin bundle
 adjustment, sin IMU.** Solo VO.
 
-En Python primero. ~300 líneas.
+Directo en C++17 + OpenCV, sin paso previo por Python. Vive en
+[`vo-sprint/`](vo-sprint/), como proyecto aparte de las lecciones de C++
+de Vizzo — 20 sesiones de ~1 h, modo aprendizaje. Ver
+`vo-sprint/CLAUDE.md`.
 
 **Hecho cuando:**
 
@@ -61,6 +135,31 @@ En Python primero. ~300 líneas.
 
 **Y esto es el primer agujero real de `aria-nav`.** No es un ejercicio: es
 la primera pieza de la capa 2.
+
+### 3 · VIO — VO + IMU · después del 2, sin fecha
+
+El Capstone 2 es VO puro y sin IMU a propósito, y ahí queda con ambigüedad
+de escala. Este tercero es el hueco real que la deja resuelta: fusionar la
+cámara con el IMU en vez de filtrar una sola fuente.
+
+Le faltan piezas que ningún bloque de Bonn cubre directamente:
+
+- Modelo de proceso con el IMU como entrada de control — predicción con
+  acelerómetro/giroscopio integrado, corrección con la visión. Distinto
+  del EKF de una sola medida del Capstone 1
+- Extrinsics cámara-IMU y sincronización temporal — dos sensores a
+  frecuencias distintas (estilo Kalibr)
+- **ESKF**, no EKF ingenuo — mencionado arriba de pasada, pero es lo que
+  de verdad se usa en VIO real (VINS-Mono, MSCKF) porque maneja mejor las
+  rotaciones
+
+Referencia de destino, no material de estudio:
+[Visual-Inertial Odometry system for a drone in C++ (Medium)](https://medium.com/@rustamubajdulloev4/visual-inertial-odometry-system-for-a-drone-in-c-c84fee5f8564) —
+sitúa el problema (Kalman + OpenCV fusionando cámara e IMU), pero no
+sustituye derivar el ESKF a mano. El código real detrás del artículo:
+[github.com/RusaUB/mvio](https://github.com/RusaUB/mvio) — Eigen para
+álgebra lineal, OpenCV para visión, sin tests visibles. Confirma el stack
+a usar cuando toque programar en C++: Eigen, no matrices a mano.
 
 ### La puerta para empezar a portar
 
@@ -223,6 +322,92 @@ fundamental y esencial, epipolar, **8 puntos**, **triangulación**,
 
 Requisito para los tres: el carril de matemáticas de arriba.
 
+### FPCV (Columbia, Nayar) · cuatro PDFs sueltos, no el curso
+
+[First Principles of Computer Vision](https://fpcv.cs.columbia.edu/) —
+143 videolecciones de Shree Nayar y **25 monografías PDF gratuitas**. La
+monografía no es la transparencia anotada: es la narración del vídeo
+escrita en prosa, con las figuras incrustadas. Autocontenida en papel.
+
+**No es un curso alternativo a Stachniss.** Es un semestre entero, sin
+ejercicios, sin código, sin prácticas — los pasos 6 a 11 de `METODO.md`
+(intento propio, feedback, reconstruir sin ayuda) no tienen soporte
+alguno aquí. Y la mitad del temario es fotografía computacional del
+laboratorio de Nayar: photometric stereo, shape from shading, depth from
+defocus, active illumination. Nada de eso está en el camino a VIO.
+
+Tampoco cubre **Kalman, IMU, bundle adjustment, SLAM, factor graphs ni
+Gauss-Newton**. Ahí se acaba, y ahí es justo donde va este plan. Su SfM
+es Tomasi-Kanade con cámara ortográfica (1992); la parte que sí sirve
+está en Uncalibrated Stereo, no en el módulo de SfM.
+
+**Lo que sí vale, y cuándo: cuatro PDFs al arrancar el `vo-sprint`.**
+
+| Monografía | Para qué |
+|---|---|
+| `FPCV-2-3` SIFT Detector | features del Capstone 2 |
+| `FPCV-2-4` Image Stitching | RANSAC y homografía, derivados con calma |
+| `FPCV-4-1` Camera Calibration | intrínsecos y extrínsecos |
+| `FPCV-4-2` **Uncalibrated Stereo** | **el Capstone 2 en papel**: restricción epipolar → `E = [t]×R` → `F = K_l⁻ᵀ E K_r⁻¹` → 8 puntos → escala arbitraria |
+
+Uso: leer la derivación, **cerrar el PDF, reconstruirla a mano,
+comparar**. Es el ciclo del `README.md`, y el formato en prosa lo permite
+mejor que las transparencias de Bonn.
+
+Suelto y opcional: `FPCV-5-1` Object Tracking (change detection, GMM,
+template matching) — una tarde, si se activa el Perception Challenge.
+
+Y hay un hueco de Bonn que FPCV sí tapa: formación de imagen con lentes,
+respuesta de cámara y HDR (`FPCV-1-1`, `FPCV-1-2`). Es lo que hace falta
+para el punto 5 del challenge — *low light, strong back light*.
+
+> **El riesgo, dicho aquí para no repetirlo:** 143 lecciones brillantes
+> son la forma más elegante de evasión que existe. Comprometerse con FPCV
+> es el plan de 72 días con otra cara. Cuatro PDFs, en el `vo-sprint`, y
+> ni uno más.
+
+---
+
+## Fuera del carril · adyacentes que no son este plan
+
+Temas legítimos, adyacentes y que suenan a que debería saberlos. Se
+apuntan **aquí y no en la tabla de huecos de Bonn**, porque aquella es de
+C++ y estos ni siquiera están en la ruta. Existe esta sección para poder
+cerrarlos sin volver a pensarlos.
+
+| Qué | Veredicto | Cuándo |
+|---|---|---|
+| **Control · PID, Laplace, lugar de las raíces, LQR, MPC** | Otra profesión. Ningún capstone lo necesita | Solo si un puesto lo exige |
+| **Cinemática de manipulador** — Denavit-Hartenberg, cinemática inversa, jacobiano de brazo | Robótica de manipulación, no percepción | Nunca en este plan |
+| **Fotografía computacional** — photometric stereo, shape from shading, depth from defocus | La mitad de FPCV. Fuera de la ruta a VIO | Nunca |
+
+**Percepción y control son dos profesiones distintas.** En la cadena de
+[`percepcion/ADAS_ARQUITECTURA.md`](percepcion/ADAS_ARQUITECTURA.md) —
+sensores → percepción → estimación → planificación → control →
+actuadores— este plan entero vive a la izquierda de "planificación".
+Quien ajusta el PID del steering no es quien implementa el VIO.
+
+**La cinemática que sí hace falta ya está dentro, con otro nombre:** no
+es cinemática de robots, es **cuerpo rígido** — SO(3) y SE(3),
+composición de poses, cambio de marco, por qué Euler da gimbal lock y se
+usan cuaterniones, la derivada de una matriz de rotación, integrar el
+giróscopo para propagar orientación. Está tres veces en el plan: en
+`pho1-18` de Stachniss (matrices antisimétricas y derivada de la
+rotación), en el Basics Block, y en el ESKF del Capstone 3 — que existe
+precisamente porque las rotaciones no viven en un espacio vectorial.
+
+**El PID del Perception Challenge no es un PID.** El punto 6 pide
+*"smooth, speed-limited head motion"*: eso es un limitador de velocidad
+(slew rate) más un suavizado de primer orden, unas quince líneas.
+Sintonizar un PID con Ziegler-Nichols ahí demuestra no haber entendido
+el enunciado. El propio challenge deja el método de control a elección
+libre; la respuesta correcta es la más simple que funcione.
+
+**Si algún día hace falta control de verdad:** la serie de
+[Brian Douglas](https://www.youtube.com/@BrianBDouglas) en YouTube.
+Cuatro o cinco vídeos, unas tres horas, y el PID queda entendido con
+intuición física. No es un curso y no se le reserva sitio en el plan.
+
 ---
 
 ## Cómo encaja el material
@@ -280,6 +465,17 @@ reescribir `aria-core`.
 cubre `weak_ptr`, ciclos y custom deleters, que a Bonn le faltan ·
 [cppreference](https://en.cppreference.com/w/cpp) ·
 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+[ADCS Flight Software](https://github.com/niquimi/adcs-flight-software) —
+referencia futura de arquitectura C++17 para un sistema autónomo:
+sensores → estimación → director de modos → control → actuadores, con
+simulación *software-in-the-loop* en Basilisk. Interesan la separación de
+responsabilidades, la máquina de estados, el tratamiento de fallos y la
+verificación contra una planta simulada. **No es computer vision ni entra
+en el plan activo:** no clonarlo ni estudiarlo antes de VO/VIO. Si se
+retoma después, usarlo para observar diseño y criterio de ingeniería, no
+como curso de ADCS; el repositorio reconoce partes incompletas y falta de
+tests unitarios automatizados.
 
 Si algo de álgebra se atraganta: tres o cuatro clases sueltas de
 [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)
