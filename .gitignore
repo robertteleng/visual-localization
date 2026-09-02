@@ -50,3 +50,7 @@ cpp/lecciones/*/task_*/*
 !cpp/lecciones/*/task_*/*.html
 !cpp/lecciones/*/task_*/build.sh
 !cpp/lecciones/*/task_*/install.sh
+!cpp/lecciones/*/task_*/src/
+!cpp/lecciones/*/task_*/src/*
+!cpp/lecciones/*/task_*/include/
+!cpp/lecciones/*/task_*/include/**
